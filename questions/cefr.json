@@ -1,0 +1,227 @@
+[
+  {
+    "level": "A1",
+    "q": "She ___ a student.",
+    "options": [
+      "am",
+      "is",
+      "are",
+      "be"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "She (u) bilan 'is' ishlatiladi: She is a student.",
+      "en": "With 'she' we use 'is': She is a student."
+    }
+  },
+  {
+    "level": "A1",
+    "q": "I ___ breakfast at 7 o'clock every day.",
+    "options": [
+      "have",
+      "has",
+      "having",
+      "am have"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "I bilan 'have' ishlatiladi (Present Simple).",
+      "en": "With 'I' we use 'have' (Present Simple)."
+    }
+  },
+  {
+    "level": "A2",
+    "q": "Yesterday we ___ to the cinema.",
+    "options": [
+      "go",
+      "went",
+      "gone",
+      "going"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Yesterday' o'tgan zamonni bildiradi; go ning o'tgan shakli: went.",
+      "en": "'Yesterday' needs the past simple; the past of 'go' is 'went'."
+    }
+  },
+  {
+    "level": "A2",
+    "q": "This bag is ___ than that one.",
+    "options": [
+      "cheap",
+      "cheaper",
+      "more cheap",
+      "the cheapest"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Qisqa sifatlarda taqqoslash -er bilan: cheaper than.",
+      "en": "Short adjectives take -er in the comparative: cheaper than."
+    }
+  },
+  {
+    "level": "A2",
+    "q": "I have lived in Tashkent ___ 2015.",
+    "options": [
+      "for",
+      "since",
+      "from",
+      "during"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Aniq boshlanish nuqtasi (2015) bilan 'since' ishlatiladi.",
+      "en": "'Since' is used with a starting point in time (2015)."
+    }
+  },
+  {
+    "level": "B1",
+    "q": "If it rains tomorrow, we ___ at home.",
+    "options": [
+      "will stay",
+      "would stay",
+      "stayed",
+      "stay"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "Birinchi turdagi shart gap: If + Present Simple, will + fe'l.",
+      "en": "First conditional: If + present simple, will + verb."
+    }
+  },
+  {
+    "level": "B1",
+    "q": "He asked me where ___.",
+    "options": [
+      "I lived",
+      "did I live",
+      "I had living",
+      "do I live"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "Ko'chirma so'roq gapda so'z tartibi darak gapdagidek bo'ladi: where I lived.",
+      "en": "In reported questions the word order is that of a statement: where I lived."
+    }
+  },
+  {
+    "level": "B1",
+    "q": "The report ___ by the manager yesterday.",
+    "options": [
+      "wrote",
+      "was written",
+      "is written",
+      "has wrote"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Passive + 'yesterday': was written.",
+      "en": "Passive voice in the past with 'yesterday': was written."
+    }
+  },
+  {
+    "level": "B2",
+    "q": "I wish I ___ more time to study last month.",
+    "options": [
+      "had",
+      "have",
+      "had had",
+      "would have"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "O'tmishdagi afsus uchun 'wish + Past Perfect': had had.",
+      "en": "A wish about the past takes 'wish + past perfect': had had."
+    }
+  },
+  {
+    "level": "B2",
+    "q": "She suggested ___ the meeting until next week.",
+    "options": [
+      "to postpone",
+      "postponing",
+      "postpone",
+      "to postponing"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Suggest' dan keyin fe'lga -ing qo'shiladi (gerund).",
+      "en": "'Suggest' is followed by a gerund (-ing form)."
+    }
+  },
+  {
+    "level": "B2",
+    "q": "By the time we arrived, the film ___.",
+    "options": [
+      "already started",
+      "had already started",
+      "has already started",
+      "was already start"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Boshqa o'tgan voqeadan oldin bo'lgan ish: Past Perfect (had started).",
+      "en": "An action before another past event takes the past perfect (had started)."
+    }
+  },
+  {
+    "level": "C1",
+    "q": "Hardly ___ the room when the phone rang.",
+    "options": [
+      "he entered",
+      "had he entered",
+      "he had entered",
+      "did he entered"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Hardly' gap boshida kelsa, inversiya bo'ladi: had he entered.",
+      "en": "After a fronted 'Hardly' we invert the subject and auxiliary: had he entered."
+    }
+  },
+  {
+    "level": "C1",
+    "q": "Her argument was so ___ that nobody could challenge it.",
+    "options": [
+      "cogent",
+      "feeble",
+      "fickle",
+      "trivial"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "'Cogent' — ishonarli, kuchli asoslangan degani.",
+      "en": "'Cogent' means clear, logical and convincing."
+    }
+  },
+  {
+    "level": "C2",
+    "q": "Not until the committee had reviewed all the evidence ___ a verdict.",
+    "options": [
+      "did it reach",
+      "it reached",
+      "it did reach",
+      "reached it"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "'Not until' gap boshida kelsa, bosh gapda inversiya bo'ladi: did it reach.",
+      "en": "After a fronted 'Not until', the main clause is inverted: did it reach."
+    }
+  },
+  {
+    "level": "C2",
+    "q": "His ___ remarks about the project did little to reassure the investors.",
+    "options": [
+      "sanguine",
+      "equivocal",
+      "lucid",
+      "exuberant"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Equivocal' — noaniq, ikki ma'noli; shuning uchun investorlarni tinchlantirmagan.",
+      "en": "'Equivocal' means vague or ambiguous, so it would not reassure investors."
+    }
+  }
+]

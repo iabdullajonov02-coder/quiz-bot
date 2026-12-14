@@ -1,0 +1,222 @@
+[
+    {
+        "q": "Kuchning XBS dagi o'lchov birligi qaysi?",
+        "options": [
+            "Joul",
+            "Nyuton",
+            "Vatt",
+            "Paskal"
+        ],
+        "answer": 1,
+        "explanation": "Kuch Nyutonda (N) o'lchanadi."
+    },
+    {
+        "q": "Nyutonning ikkinchi qonuni formulasi qaysi?",
+        "options": [
+            "F = mv",
+            "F = ma",
+            "F = m/a",
+            "F = a/m"
+        ],
+        "answer": 1,
+        "explanation": "Kuch massa va tezlanishning ko'paytmasiga teng: F = ma."
+    },
+    {
+        "q": "Avtomobil 72 km/soat tezlik bilan ketyapti. Bu necha m/s?",
+        "options": [
+            "20 m/s",
+            "72 m/s",
+            "25 m/s",
+            "15 m/s"
+        ],
+        "answer": 0,
+        "explanation": "72 / 3,6 = 20 m/s."
+    },
+    {
+        "q": "Erkin tushish tezlanishi taxminan qanchaga teng?",
+        "options": [
+            "9,8 m/s²",
+            "98 m/s²",
+            "0,98 m/s²",
+            "8,9 m/s²"
+        ],
+        "answer": 0,
+        "explanation": "Yer sirtida g ≈ 9,8 m/s²."
+    },
+    {
+        "q": "Massasi 2 kg jism 3 m/s tezlik bilan harakatlanmoqda. Kinetik energiyasini toping.",
+        "options": [
+            "6 J",
+            "9 J",
+            "18 J",
+            "12 J"
+        ],
+        "answer": 1,
+        "explanation": "E = mv²/2 = 2·9/2 = 9 J."
+    },
+    {
+        "q": "Zanjirning bir qismi uchun Om qonuni qaysi?",
+        "options": [
+            "I = U·R",
+            "I = U/R",
+            "I = R/U",
+            "I = U + R"
+        ],
+        "answer": 1,
+        "explanation": "Tok kuchi kuchlanishga to'g'ri, qarshilikka teskari proporsional."
+    },
+    {
+        "q": "4 Ω va 6 Ω qarshiliklar ketma-ket ulangan. Umumiy qarshilik qancha?",
+        "options": [
+            "2,4 Ω",
+            "10 Ω",
+            "24 Ω",
+            "5 Ω"
+        ],
+        "answer": 1,
+        "explanation": "Ketma-ket ulashda qarshiliklar qo'shiladi: 4 + 6 = 10 Ω."
+    },
+    {
+        "q": "Chastotaning o'lchov birligi qaysi?",
+        "options": [
+            "Gers",
+            "Vatt",
+            "Om",
+            "Tesla"
+        ],
+        "answer": 0,
+        "explanation": "Chastota Gerts (Hz) bilan o'lchanadi."
+    },
+    {
+        "q": "Yorug'likning vakuumdagi tezligi taxminan qancha?",
+        "options": [
+            "3·10⁵ m/s",
+            "3·10⁸ m/s",
+            "3·10⁶ m/s",
+            "3·10¹⁰ m/s"
+        ],
+        "answer": 1,
+        "explanation": "c ≈ 3·10⁸ m/s (300 000 km/s)."
+    },
+    {
+        "q": "0,5 m² yuzaga 100 N kuch tik ta'sir qilmoqda. Bosimni toping.",
+        "options": [
+            "50 Pa",
+            "200 Pa",
+            "100 Pa",
+            "20 Pa"
+        ],
+        "answer": 1,
+        "explanation": "p = F/S = 100 / 0,5 = 200 Pa."
+    },
+    {
+        "q": "10 N kuch jismni kuch yo'nalishida 5 m ga ko'chirdi. Bajarilgan ish qancha?",
+        "options": [
+            "2 J",
+            "15 J",
+            "50 J",
+            "500 J"
+        ],
+        "answer": 2,
+        "explanation": "A = F·s = 10·5 = 50 J."
+    },
+    {
+        "q": "0 °C necha kelvinga teng?",
+        "options": [
+            "173 K",
+            "273 K",
+            "373 K",
+            "0 K"
+        ],
+        "answer": 1,
+        "explanation": "T = t + 273, ya'ni 0 °C ≈ 273 K."
+    },
+    {
+        "q": "Yorug'lik ikki muhit chegarasida yo'nalishini o'zgartirishi qanday ataladi?",
+        "options": [
+            "Qaytish",
+            "Sinish",
+            "Interferensiya",
+            "Difraksiya"
+        ],
+        "answer": 1,
+        "explanation": "Muhit o'zgarganda yorug'likning yo'nalishi o'zgarishi sinish (refraksiya) deyiladi."
+    },
+    {
+        "q": "600 J ish 20 s da bajarildi. Quvvat qancha?",
+        "options": [
+            "30 W",
+            "12 000 W",
+            "3 W",
+            "300 W"
+        ],
+        "answer": 0,
+        "explanation": "P = A/t = 600 / 20 = 30 W."
+    },
+    {
+        "q": "Massasi 5 kg jism 4 m/s tezlik bilan harakatlanmoqda. Impulsini toping.",
+        "options": [
+            "9 kg·m/s",
+            "20 kg·m/s",
+            "1,25 kg·m/s",
+            "0,8 kg·m/s"
+        ],
+        "answer": 1,
+        "explanation": "p = mv = 5·4 = 20 kg·m/s."
+    },
+    {
+        "q": "Elektr zaryadining o'lchov birligi qaysi?",
+        "options": [
+            "Amper",
+            "Kulon",
+            "Volt",
+            "Farad"
+        ],
+        "answer": 1,
+        "explanation": "Zaryad Kulonda (C) o'lchanadi."
+    },
+    {
+        "q": "Fokus masofasi 0,5 m bo'lgan linzaning optik kuchi qancha?",
+        "options": [
+            "0,5 dptr",
+            "2 dptr",
+            "5 dptr",
+            "1 dptr"
+        ],
+        "answer": 1,
+        "explanation": "D = 1/F = 1 / 0,5 = 2 dioptriya."
+    },
+    {
+        "q": "Arximed kuchi nimaga teng?",
+        "options": [
+            "Jismning massasiga",
+            "Jism siqib chiqargan suyuqlikning og'irligiga",
+            "Faqat jism zichligiga",
+            "Idish shakliga"
+        ],
+        "answer": 1,
+        "explanation": "Suyuqlikka botirilgan jismga siqib chiqarilgan suyuqlik og'irligiga teng ko'taruvchi kuch ta'sir qiladi."
+    },
+    {
+        "q": "Tebranish chastotasi 5 Hz bo'lsa, davri qancha?",
+        "options": [
+            "5 s",
+            "0,2 s",
+            "2 s",
+            "0,5 s"
+        ],
+        "answer": 1,
+        "explanation": "T = 1/ν = 1/5 = 0,2 s."
+    },
+    {
+        "q": "2 kg suvni 10 °C ga isitish uchun qancha issiqlik kerak? (c = 4200 J/(kg·°C))",
+        "options": [
+            "8400 J",
+            "84 000 J",
+            "42 000 J",
+            "840 J"
+        ],
+        "answer": 1,
+        "explanation": "Q = c·m·Δt = 4200·2·10 = 84 000 J."
+    }
+]

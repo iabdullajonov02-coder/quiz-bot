@@ -1,0 +1,222 @@
+[
+    {
+        "q": "She ___ to school every day.",
+        "options": [
+            "go",
+            "goes",
+            "going",
+            "gone"
+        ],
+        "answer": 1,
+        "explanation": "She/he/it bilan Present Simple da fe'lga -s/-es qo'shiladi: goes."
+    },
+    {
+        "q": "I ___ TV when you called.",
+        "options": [
+            "watched",
+            "was watching",
+            "am watching",
+            "watch"
+        ],
+        "answer": 1,
+        "explanation": "O'tmishda davom etayotgan ish boshqa ish bilan to'xtatilganda Past Continuous ishlatiladi."
+    },
+    {
+        "q": "If I ___ rich, I would travel the world.",
+        "options": [
+            "am",
+            "were",
+            "will be",
+            "would be"
+        ],
+        "answer": 1,
+        "explanation": "Ikkinchi turdagi shart gapda (haqiqatga to'g'ri kelmaydigan) if dan keyin 'were' ishlatiladi."
+    },
+    {
+        "q": "He has been waiting ___ two hours.",
+        "options": [
+            "since",
+            "for",
+            "from",
+            "during"
+        ],
+        "answer": 1,
+        "explanation": "Davomiylik (two hours) bilan 'for', boshlanish nuqtasi bilan 'since' ishlatiladi."
+    },
+    {
+        "q": "This is the ___ book I have ever read.",
+        "options": [
+            "good",
+            "better",
+            "best",
+            "most good"
+        ],
+        "answer": 2,
+        "explanation": "Good ning orttirma darajasi 'best'."
+    },
+    {
+        "q": "Choose the word opposite in meaning to 'ancient'.",
+        "options": [
+            "modern",
+            "old",
+            "historic",
+            "antique"
+        ],
+        "answer": 0,
+        "explanation": "'Ancient' — qadimiy, qarama-qarshi ma'nosi 'modern' — zamonaviy."
+    },
+    {
+        "q": "___ you ever been to London?",
+        "options": [
+            "Did",
+            "Have",
+            "Do",
+            "Are"
+        ],
+        "answer": 1,
+        "explanation": "Hayotiy tajriba haqida so'ralganda Present Perfect: Have you ever been...?"
+    },
+    {
+        "q": "The letter ___ yesterday.",
+        "options": [
+            "was sent",
+            "sent",
+            "is sent",
+            "has sent"
+        ],
+        "answer": 0,
+        "explanation": "O'tgan zamon majhul nisbati (Past Simple Passive): was sent."
+    },
+    {
+        "q": "She is interested ___ music.",
+        "options": [
+            "on",
+            "at",
+            "in",
+            "with"
+        ],
+        "answer": 2,
+        "explanation": "'Interested' dan keyin predlog 'in' ishlatiladi."
+    },
+    {
+        "q": "Choose the correct sentence.",
+        "options": [
+            "He don't like coffee.",
+            "He doesn't like coffee.",
+            "He not like coffee.",
+            "He doesn't likes coffee."
+        ],
+        "answer": 1,
+        "explanation": "He bilan inkor: doesn't + fe'lning asosiy shakli (like)."
+    },
+    {
+        "q": "The word 'reluctant' means ___.",
+        "options": [
+            "eager",
+            "unwilling",
+            "careful",
+            "generous"
+        ],
+        "answer": 1,
+        "explanation": "'Reluctant' — istamaydigan, ikkilanayotgan (unwilling)."
+    },
+    {
+        "q": "I'll call you as soon as I ___ home.",
+        "options": [
+            "will get",
+            "get",
+            "am getting",
+            "got"
+        ],
+        "answer": 1,
+        "explanation": "'As soon as' dan keyin kelasi zamon ma'nosida ham Present Simple ishlatiladi."
+    },
+    {
+        "q": "He told me that he ___ tired.",
+        "options": [
+            "is",
+            "was",
+            "will be",
+            "has been"
+        ],
+        "answer": 1,
+        "explanation": "Ko'chirma gapda 'told' o'tgan zamonda bo'lgani uchun fe'l ham o'tgan zamonga o'tadi: was."
+    },
+    {
+        "q": "Neither of the students ___ the answer.",
+        "options": [
+            "know",
+            "knows",
+            "are knowing",
+            "have known"
+        ],
+        "answer": 1,
+        "explanation": "'Neither of' dan keyin odatda birlik fe'l ishlatiladi: knows."
+    },
+    {
+        "q": "She suggested ___ to the park.",
+        "options": [
+            "to go",
+            "going",
+            "go",
+            "went"
+        ],
+        "answer": 1,
+        "explanation": "'Suggest' dan keyin gerund (-ing) keladi."
+    },
+    {
+        "q": "The meeting was ___ because of the storm.",
+        "options": [
+            "called off",
+            "called on",
+            "called up",
+            "called at"
+        ],
+        "answer": 0,
+        "explanation": "'Call off' — bekor qilmoq."
+    },
+    {
+        "q": "I look forward to ___ you next week.",
+        "options": [
+            "see",
+            "seeing",
+            "to see",
+            "saw"
+        ],
+        "answer": 1,
+        "explanation": "'Look forward to' dagi 'to' predlog, shuning uchun fe'l -ing shaklida keladi."
+    },
+    {
+        "q": "By next year, she ___ her degree.",
+        "options": [
+            "will finish",
+            "will have finished",
+            "finishes",
+            "is finishing"
+        ],
+        "answer": 1,
+        "explanation": "Kelajakdagi ma'lum vaqtgacha tugallangan ish uchun Future Perfect: will have finished."
+    },
+    {
+        "q": "The news ___ shocking.",
+        "options": [
+            "were",
+            "are",
+            "is",
+            "be"
+        ],
+        "answer": 2,
+        "explanation": "'News' sanalmaydigan ot, birlik fe'l bilan keladi: is."
+    },
+    {
+        "q": "He worked hard; ___, he failed the exam.",
+        "options": [
+            "therefore",
+            "however",
+            "moreover",
+            "because"
+        ],
+        "answer": 1,
+        "explanation": "Qarama-qarshilik bildiruvchi bog'lovchi so'z 'however' (biroq) mos keladi."
+    }
+]

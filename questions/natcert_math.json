@@ -1,0 +1,222 @@
+[
+    {
+        "q": "2x + 6 = 14 tenglamaning ildizini toping.",
+        "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+        ],
+        "answer": 2,
+        "explanation": "2x = 14 − 6 = 8, demak x = 4."
+    },
+    {
+        "q": "200 ning 15 foizini toping.",
+        "options": [
+            "20",
+            "25",
+            "30",
+            "35"
+        ],
+        "answer": 2,
+        "explanation": "200 · 0,15 = 30."
+    },
+    {
+        "q": "x² − 5x + 6 = 0 tenglama ildizlarining yig'indisi nimaga teng?",
+        "options": [
+            "−5",
+            "5",
+            "6",
+            "1"
+        ],
+        "answer": 1,
+        "explanation": "Viyet teoremasi: x₁ + x₂ = −b/a = 5 (ildizlar 2 va 3)."
+    },
+    {
+        "q": "√144 + √25 ni hisoblang.",
+        "options": [
+            "15",
+            "17",
+            "19",
+            "13"
+        ],
+        "answer": 1,
+        "explanation": "12 + 5 = 17."
+    },
+    {
+        "q": "Tomonlari 8 sm va 5 sm bo'lgan to'g'ri to'rtburchakning perimetri qancha?",
+        "options": [
+            "13 sm",
+            "26 sm",
+            "40 sm",
+            "30 sm"
+        ],
+        "answer": 1,
+        "explanation": "P = 2·(8 + 5) = 26 sm."
+    },
+    {
+        "q": "To'g'ri burchakli uchburchakning katetlari 6 va 8 ga teng. Gipotenuzani toping.",
+        "options": [
+            "9",
+            "10",
+            "12",
+            "14"
+        ],
+        "answer": 1,
+        "explanation": "Pifagor teoremasi: √(36 + 64) = √100 = 10."
+    },
+    {
+        "q": "log₂ 32 ning qiymatini toping.",
+        "options": [
+            "4",
+            "5",
+            "6",
+            "16"
+        ],
+        "answer": 1,
+        "explanation": "2⁵ = 32, demak log₂ 32 = 5."
+    },
+    {
+        "q": "sin 30° ning qiymati nechaga teng?",
+        "options": [
+            "1/2",
+            "√3/2",
+            "√2/2",
+            "1"
+        ],
+        "answer": 0,
+        "explanation": "sin 30° = 1/2 (jadval qiymati)."
+    },
+    {
+        "q": "Arifmetik progressiyada a₁ = 3, d = 4. a₁₀ ni toping.",
+        "options": [
+            "39",
+            "43",
+            "36",
+            "40"
+        ],
+        "answer": 0,
+        "explanation": "a₁₀ = a₁ + 9d = 3 + 36 = 39."
+    },
+    {
+        "q": "Geometrik progressiya 2, 6, 18, ... ning beshinchi hadini toping.",
+        "options": [
+            "54",
+            "162",
+            "486",
+            "108"
+        ],
+        "answer": 1,
+        "explanation": "q = 3, b₅ = 2 · 3⁴ = 162."
+    },
+    {
+        "q": "f(x) = 3x² − 2x + 1 bo'lsa, f(2) ni toping.",
+        "options": [
+            "9",
+            "11",
+            "7",
+            "13"
+        ],
+        "answer": 0,
+        "explanation": "f(2) = 12 − 4 + 1 = 9."
+    },
+    {
+        "q": "f(x) = x³ funksiyaning hosilasini toping.",
+        "options": [
+            "x²",
+            "3x²",
+            "3x",
+            "x³/3"
+        ],
+        "answer": 1,
+        "explanation": "(xⁿ)' = n·xⁿ⁻¹, demak (x³)' = 3x²."
+    },
+    {
+        "q": "Radiusi 7 ga teng doiraning yuzini toping.",
+        "options": [
+            "14π",
+            "49π",
+            "7π",
+            "98π"
+        ],
+        "answer": 1,
+        "explanation": "S = πr² = 49π."
+    },
+    {
+        "q": "|x − 3| = 5 tenglamaning yechimlari qaysi javobda to'g'ri berilgan?",
+        "options": [
+            "8 va −2",
+            "8 va 2",
+            "−8 va 2",
+            "5 va −5"
+        ],
+        "answer": 0,
+        "explanation": "x − 3 = 5 yoki x − 3 = −5, demak x = 8 yoki x = −2."
+    },
+    {
+        "q": "x + y = 10 va x − y = 2 sistemada x · y ni toping.",
+        "options": [
+            "24",
+            "16",
+            "20",
+            "28"
+        ],
+        "answer": 0,
+        "explanation": "Qo'shsak 2x = 12, x = 6, y = 4; x·y = 24."
+    },
+    {
+        "q": "2ˣ = 64 tenglamada x nimaga teng?",
+        "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+        ],
+        "answer": 1,
+        "explanation": "2⁶ = 64, demak x = 6."
+    },
+    {
+        "q": "3x − 5 > 7 tengsizlikni yeching.",
+        "options": [
+            "x > 4",
+            "x > 2",
+            "x < 4",
+            "x > 12"
+        ],
+        "answer": 0,
+        "explanation": "3x > 12, demak x > 4."
+    },
+    {
+        "q": "Qavariq oltiburchakning nechta diagonali bor?",
+        "options": [
+            "6",
+            "9",
+            "12",
+            "15"
+        ],
+        "answer": 1,
+        "explanation": "n(n − 3)/2 = 6·3/2 = 9."
+    },
+    {
+        "q": "4, 8, 12, 16 sonlarining o'rta arifmetigini toping.",
+        "options": [
+            "9",
+            "10",
+            "11",
+            "12"
+        ],
+        "answer": 1,
+        "explanation": "(4 + 8 + 12 + 16) / 4 = 40 / 4 = 10."
+    },
+    {
+        "q": "5 ta elementdan 2 tadan nechta turli guruh (kombinatsiya) tuzish mumkin?",
+        "options": [
+            "10",
+            "20",
+            "5",
+            "25"
+        ],
+        "answer": 0,
+        "explanation": "C(5,2) = 5·4/2 = 10."
+    }
+]

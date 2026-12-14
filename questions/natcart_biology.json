@@ -1,0 +1,222 @@
+[
+    {
+        "q": "Fotosintez hujayraning qaysi organoidida sodir bo'ladi?",
+        "options": [
+            "Mitoxondriya",
+            "Xloroplast",
+            "Ribosoma",
+            "Yadro"
+        ],
+        "answer": 1,
+        "explanation": "Xloroplastlarda xlorofill bor, fotosintez shu yerda boradi."
+    },
+    {
+        "q": "Hujayraning 'energiya stansiyasi' deb qaysi organoid ataladi?",
+        "options": [
+            "Lizosoma",
+            "Golji apparati",
+            "Mitoxondriya",
+            "Vakuola"
+        ],
+        "answer": 2,
+        "explanation": "Mitoxondriyada nafas olish jarayonida ATF sintezlanadi."
+    },
+    {
+        "q": "DNK tarkibidagi uglevod qaysi?",
+        "options": [
+            "Riboza",
+            "Dezoksiriboza",
+            "Glyukoza",
+            "Fruktoza"
+        ],
+        "answer": 1,
+        "explanation": "DNK tarkibida dezoksiriboza, RNK da esa riboza bo'ladi."
+    },
+    {
+        "q": "Odamning tana (somatik) hujayrasida nechta xromosoma bor?",
+        "options": [
+            "23",
+            "44",
+            "46",
+            "48"
+        ],
+        "answer": 2,
+        "explanation": "Odamda 23 juft, ya'ni 46 ta xromosoma bor."
+    },
+    {
+        "q": "Qonda kislorodni qaysi hujayralar tashiydi?",
+        "options": [
+            "Leykotsitlar",
+            "Eritrotsitlar",
+            "Trombotsitlar",
+            "Limfotsitlar"
+        ],
+        "answer": 1,
+        "explanation": "Eritrotsitlar tarkibidagi gemoglobin kislorodni biriktiradi."
+    },
+    {
+        "q": "Fotosintez natijasida atmosferaga qaysi gaz ajraladi?",
+        "options": [
+            "Karbonat angidrid",
+            "Kislorod",
+            "Azot",
+            "Vodorod"
+        ],
+        "answer": 1,
+        "explanation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂."
+    },
+    {
+        "q": "Irsiyat qonuniyatlarini kashf etgan olim kim?",
+        "options": [
+            "Charlz Darvin",
+            "Gregor Mendel",
+            "Lui Paster",
+            "J. B. Lamark"
+        ],
+        "answer": 1,
+        "explanation": "Gregor Mendel no'xat ustidagi tajribalari bilan genetika asoslarini yaratgan."
+    },
+    {
+        "q": "Qaysi vitamin yetishmasligi singa (tsinga) kasalligini keltirib chiqaradi?",
+        "options": [
+            "A",
+            "B₁",
+            "C",
+            "D"
+        ],
+        "answer": 2,
+        "explanation": "C vitamini (askorbin kislota) yetishmasa singa rivojlanadi."
+    },
+    {
+        "q": "Odam yuragi nechta kameradan iborat?",
+        "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+        ],
+        "answer": 2,
+        "explanation": "Ikkita bo'lmacha va ikkita qorincha, jami 4 ta kamera."
+    },
+    {
+        "q": "O'pkada gaz almashinuvi qaysi tuzilmalarda sodir bo'ladi?",
+        "options": [
+            "Traxeya",
+            "Alveolalar",
+            "Bronxlar",
+            "Hiqildoq"
+        ],
+        "answer": 1,
+        "explanation": "Alveolalar (o'pka pufakchalari) devori yupqa, kapillyarlar bilan o'ralgan."
+    },
+    {
+        "q": "Oziq zanjirida produsentlar (ishlab chiqaruvchilar) kimlar?",
+        "options": [
+            "O'txo'r hayvonlar",
+            "Yirtqichlar",
+            "Yashil o'simliklar",
+            "Parazitlar"
+        ],
+        "answer": 2,
+        "explanation": "Yashil o'simliklar fotosintez orqali organik modda hosil qiladi."
+    },
+    {
+        "q": "Mitoz bo'linish natijasida nima hosil bo'ladi?",
+        "options": [
+            "To'rtta gaploid hujayra",
+            "Ikkita genetik bir xil hujayra",
+            "Bitta yirik hujayra",
+            "Jinsiy hujayralar"
+        ],
+        "answer": 1,
+        "explanation": "Mitozda ona hujayradan ikkita bir xil qiz hujayra hosil bo'ladi."
+    },
+    {
+        "q": "Insulin qaysi a'zoda ishlab chiqariladi?",
+        "options": [
+            "Jigar",
+            "Oshqozon osti bezi",
+            "Buyrak",
+            "Qalqonsimon bez"
+        ],
+        "answer": 1,
+        "explanation": "Insulinni oshqozon osti bezining Langergans orolchalari ishlab chiqaradi."
+    },
+    {
+        "q": "Qo'ziqorinlar qaysi dunyoga kiradi?",
+        "options": [
+            "O'simliklar",
+            "Hayvonlar",
+            "Zamburug'lar",
+            "Bakteriyalar"
+        ],
+        "answer": 2,
+        "explanation": "Qo'ziqorinlar alohida zamburug'lar dunyosini tashkil etadi."
+    },
+    {
+        "q": "Aa × Aa chatishtirishda (to'liq dominantlikda) fenotip bo'yicha nisbat qanday?",
+        "options": [
+            "1 : 1",
+            "3 : 1",
+            "9 : 3 : 3 : 1",
+            "1 : 2 : 1"
+        ],
+        "answer": 1,
+        "explanation": "AA, Aa, Aa belgisi dominant, aa retsessiv: 3 : 1."
+    },
+    {
+        "q": "Irsiyatning asosiy birligi nima?",
+        "options": [
+            "Xromosoma",
+            "Gen",
+            "Hujayra",
+            "Oqsil"
+        ],
+        "answer": 1,
+        "explanation": "Gen — DNK ning irsiy axborot saqlovchi qismi."
+    },
+    {
+        "q": "Voyaga yetgan odam skeletida nechta suyak bor?",
+        "options": [
+            "186",
+            "206",
+            "226",
+            "306"
+        ],
+        "answer": 1,
+        "explanation": "Katta odamda taxminan 206 ta suyak bo'ladi."
+    },
+    {
+        "q": "Neyronning tana qismidan impulsni uzatuvchi uzun o'simtasi nima deyiladi?",
+        "options": [
+            "Dendrit",
+            "Akson",
+            "Yadro",
+            "Sinaps"
+        ],
+        "answer": 1,
+        "explanation": "Akson impulsni neyron tanasidan boshqa hujayraga uzatadi."
+    },
+    {
+        "q": "Hujayrada energiyaning universal tashuvchisi qaysi modda?",
+        "options": [
+            "ATF",
+            "DNK",
+            "RNK",
+            "Selluloza"
+        ],
+        "answer": 0,
+        "explanation": "ATF (adenozintrifosfat) energiyani saqlaydi va hujayra jarayonlariga beradi."
+    },
+    {
+        "q": "Oqsil sintezi hujayraning qaysi organoidida sodir bo'ladi?",
+        "options": [
+            "Ribosomalarda",
+            "Lizosomalarda",
+            "Vakuolalarda",
+            "Hujayra po'stida"
+        ],
+        "answer": 0,
+        "explanation": "Ribosomalar mRNK asosida oqsil sintezlaydi."
+    }
+]

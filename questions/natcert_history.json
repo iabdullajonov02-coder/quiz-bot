@@ -1,0 +1,222 @@
+[
+    {
+        "q": "O'zbekiston Respublikasi davlat mustaqilligi qachon e'lon qilingan?",
+        "options": [
+            "1990-yil 20-iyun",
+            "1991-yil 1-sentabr",
+            "1991-yil 8-dekabr",
+            "1992-yil 8-dekabr"
+        ],
+        "answer": 1,
+        "explanation": "1991-yil 31-avgustda mustaqillik e'lon qilindi, 1-sentabr Mustaqillik kuni sifatida nishonlanadi."
+    },
+    {
+        "q": "O'zbekiston Respublikasi Konstitutsiyasi qachon qabul qilingan?",
+        "options": [
+            "1991-yil 31-avgust",
+            "1992-yil 8-dekabr",
+            "1993-yil 1-yanvar",
+            "1995-yil 1-may"
+        ],
+        "answer": 1,
+        "explanation": "Konstitutsiya 1992-yil 8-dekabrda qabul qilingan."
+    },
+    {
+        "q": "Amir Temur qachon tug'ilgan?",
+        "options": [
+            "1336-yil",
+            "1370-yil",
+            "1405-yil",
+            "1220-yil"
+        ],
+        "answer": 0,
+        "explanation": "Amir Temur 1336-yil 9-aprelda Kesh (Shahrisabz) yaqinida tug'ilgan."
+    },
+    {
+        "q": "Amir Temur Samarqandda taxtga o'tirib, davlat tepasiga kelgan yil?",
+        "options": [
+            "1336",
+            "1370",
+            "1389",
+            "1402"
+        ],
+        "answer": 1,
+        "explanation": "1370-yil Balx qurultoyida Temur Movarounnahr hukmdori deb e'lon qilindi."
+    },
+    {
+        "q": "Amir Temur Boyazid I ni mag'lub etgan Anqara jangi qachon bo'lgan?",
+        "options": [
+            "1380-yil",
+            "1395-yil",
+            "1402-yil",
+            "1405-yil"
+        ],
+        "answer": 2,
+        "explanation": "Anqara jangi 1402-yil 20-iyulda bo'lgan."
+    },
+    {
+        "q": "Mirzo Ulug'bek rasadxonasi qaysi shaharda qurilgan?",
+        "options": [
+            "Buxoro",
+            "Samarqand",
+            "Xiva",
+            "Toshkent"
+        ],
+        "answer": 1,
+        "explanation": "Ulug'bek rasadxonasi XV asrda Samarqandda barpo etilgan."
+    },
+    {
+        "q": "'Boburnoma' asarining muallifi kim?",
+        "options": [
+            "Alisher Navoiy",
+            "Zahiriddin Muhammad Bobur",
+            "Abu Rayhon Beruniy",
+            "Husayn Boyqaro"
+        ],
+        "answer": 1,
+        "explanation": "'Boburnoma' Bobur xotiralari bo'lib, jahon adabiyotining noyob asaridir."
+    },
+    {
+        "q": "Muhammad al-Xorazmiy qaysi fanning asoschisi hisoblanadi?",
+        "options": [
+            "Algebra",
+            "Kimyo",
+            "Astrofizika",
+            "Geografiya"
+        ],
+        "answer": 0,
+        "explanation": "Uning 'Al-jabr...' asari algebra fanining asosi bo'ldi, 'algoritm' atamasi ham uning nomidan kelib chiqqan."
+    },
+    {
+        "q": "Abu Ali ibn Sinoning mashhur tibbiyotga oid asari qaysi?",
+        "options": [
+            "Tib qonunlari",
+            "Xamsa",
+            "Ziji Ko'ragoniy",
+            "Qutadg'u bilig"
+        ],
+        "answer": 0,
+        "explanation": "'Tib qonunlari' asari asrlar davomida Sharq va Yevropada tibbiyot darsligi bo'lgan."
+    },
+    {
+        "q": "Buyuk Ipak yo'li qaysi mintaqalarni bog'lagan?",
+        "options": [
+            "Xitoyni O'rta yer dengizi mamlakatlari bilan",
+            "Amerikani Yevropa bilan",
+            "Afrikani Avstraliya bilan",
+            "Hindistonni Braziliya bilan"
+        ],
+        "answer": 0,
+        "explanation": "Buyuk Ipak yo'li Sharq (Xitoy) va G'arbni, shu jumladan Movarounnahr orqali, bog'lagan."
+    },
+    {
+        "q": "O'zbekiston Respublikasining birinchi Prezidenti kim bo'lgan?",
+        "options": [
+            "Islom Karimov",
+            "Shavkat Mirziyoyev",
+            "Rafiq Nishonov",
+            "Abdulla Aripov"
+        ],
+        "answer": 0,
+        "explanation": "Islom Karimov 1991-yilda O'zbekistonning birinchi Prezidenti etib saylangan."
+    },
+    {
+        "q": "O'zbekiston davlat bayrog'i qachon qabul qilingan?",
+        "options": [
+            "1991-yil 18-noyabr",
+            "1992-yil 2-iyul",
+            "1992-yil 10-dekabr",
+            "1991-yil 1-sentabr"
+        ],
+        "answer": 0,
+        "explanation": "Davlat bayrog'i 1991-yil 18-noyabrda qabul qilingan."
+    },
+    {
+        "q": "O'zbekiston milliy valyutasi so'm qachon muomalaga kiritilgan?",
+        "options": [
+            "1991-yil",
+            "1993-yil",
+            "1994-yil",
+            "1996-yil"
+        ],
+        "answer": 2,
+        "explanation": "So'm 1994-yil 1-iyulda to'liq muomalaga kiritilgan."
+    },
+    {
+        "q": "Ikkinchi jahon urushi qachon boshlangan?",
+        "options": [
+            "1914-yil",
+            "1939-yil",
+            "1941-yil",
+            "1945-yil"
+        ],
+        "answer": 1,
+        "explanation": "Urush 1939-yil 1-sentabrda Germaniyaning Polshaga hujumi bilan boshlangan."
+    },
+    {
+        "q": "Buxoro amirligi Rossiya imperiyasiga qaram bo'lib qolgan yil?",
+        "options": [
+            "1868-yil",
+            "1876-yil",
+            "1917-yil",
+            "1853-yil"
+        ],
+        "answer": 0,
+        "explanation": "1868-yilgi shartnomadan so'ng Buxoro amirligi Rossiyaga vassal bo'lib qoldi."
+    },
+    {
+        "q": "Qo'qon xonligi qachon tugatilgan?",
+        "options": [
+            "1865-yil",
+            "1868-yil",
+            "1876-yil",
+            "1884-yil"
+        ],
+        "answer": 2,
+        "explanation": "Qo'qon xonligi 1876-yilda tugatilib, hududi Turkiston general-gubernatorligiga qo'shilgan."
+    },
+    {
+        "q": "Toshkent Rossiya imperiyasi qo'shinlari tomonidan qachon bosib olingan?",
+        "options": [
+            "1865-yil",
+            "1868-yil",
+            "1873-yil",
+            "1876-yil"
+        ],
+        "answer": 0,
+        "explanation": "General Chernyayev boshchiligidagi qo'shin Toshkentni 1865-yil iyunida bosib oldi."
+    },
+    {
+        "q": "Turkistonda jadidchilik harakatining yirik namoyandalaridan biri kim?",
+        "options": [
+            "Mahmudxo'ja Behbudiy",
+            "Amir Temur",
+            "Mirzo Ulug'bek",
+            "Muhammad Shayboniyxon"
+        ],
+        "answer": 0,
+        "explanation": "Mahmudxo'ja Behbudiy jadidlarning yetakchilaridan, 'Padarkush' dramasi muallifi."
+    },
+    {
+        "q": "Shayboniylar davlatining asoschisi kim?",
+        "options": [
+            "Muhammad Shayboniyxon",
+            "Amir Temur",
+            "Zahiriddin Bobur",
+            "Abdullaxon II"
+        ],
+        "answer": 0,
+        "explanation": "Muhammad Shayboniyxon 1500-yilda Samarqandni egallab, Shayboniylar davlatiga asos soldi."
+    },
+    {
+        "q": "Alisher Navoiy asosan qaysi shaharda yashab ijod qilgan?",
+        "options": [
+            "Hirot",
+            "Samarqand",
+            "Qo'qon",
+            "Xiva"
+        ],
+        "answer": 0,
+        "explanation": "Navoiy Husayn Boyqaro saroyi bo'lgan Hirotda yashab, ijod qilgan."
+    }
+]

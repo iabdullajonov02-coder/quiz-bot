@@ -1,0 +1,222 @@
+[
+    {
+        "q": "Quyidagi so'zlardan qaysi biri ot so'z turkumiga kiradi?",
+        "options": [
+            "kitob",
+            "yugurmoq",
+            "chiroyli",
+            "tez"
+        ],
+        "answer": 0,
+        "explanation": "'Kitob' narsani bildiradi va nima? so'rog'iga javob bo'ladi, shuning uchun ot."
+    },
+    {
+        "q": "Qaysi so'z sifat hisoblanadi?",
+        "options": [
+            "maktab",
+            "yaxshi",
+            "o'qimoq",
+            "uch"
+        ],
+        "answer": 1,
+        "explanation": "'Yaxshi' narsaning belgisini bildiradi, qanday? so'rog'iga javob bo'ladi."
+    },
+    {
+        "q": "O'zbek tilida nechta unli tovush bor?",
+        "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+        ],
+        "answer": 1,
+        "explanation": "Unlilar: a, e, i, o, u, o'. Jami 6 ta."
+    },
+    {
+        "q": "Qaysi so'z ko'plik shaklida qo'llangan?",
+        "options": [
+            "kitoblar",
+            "kitob",
+            "kitobim",
+            "kitobda"
+        ],
+        "answer": 0,
+        "explanation": "Ko'plik -lar qo'shimchasi bilan yasaladi: kitob + lar."
+    },
+    {
+        "q": "'Katta' so'ziga zid ma'noli (antonim) so'z qaysi?",
+        "options": [
+            "baland",
+            "kichik",
+            "uzun",
+            "keng"
+        ],
+        "answer": 1,
+        "explanation": "Katta va kichik o'zaro zid ma'noli so'zlar."
+    },
+    {
+        "q": "'Chiroyli' so'ziga ma'nodosh (sinonim) so'z qaysi?",
+        "options": [
+            "xunuk",
+            "go'zal",
+            "yomon",
+            "past"
+        ],
+        "answer": 1,
+        "explanation": "Chiroyli va go'zal bir xil ma'noni bildiradi."
+    },
+    {
+        "q": "'Men maktabga bordim' gapida 'men' so'zi qaysi so'z turkumiga kiradi?",
+        "options": [
+            "Ot",
+            "Olmosh",
+            "Sifat",
+            "Son"
+        ],
+        "answer": 1,
+        "explanation": "'Men' shaxs olmoshi."
+    },
+    {
+        "q": "Ega qaysi so'roqlarga javob bo'ladi?",
+        "options": [
+            "Kim? Nima?",
+            "Qanday? Qanaqa?",
+            "Qayerda? Qachon?",
+            "Nima qildi?"
+        ],
+        "answer": 0,
+        "explanation": "Ega gapning bosh bo'lagi bo'lib, kim? nima? so'roqlariga javob bo'ladi."
+    },
+    {
+        "q": "Kesim qaysi so'roqqa javob bo'ladi?",
+        "options": [
+            "Kim? Nima?",
+            "Nima qildi?",
+            "Qaysi?",
+            "Necha?"
+        ],
+        "answer": 1,
+        "explanation": "Kesim eganing ish-harakatini bildirib, nima qildi? kabi so'roqlarga javob bo'ladi."
+    },
+    {
+        "q": "Qaysi so'z fe'l?",
+        "options": [
+            "yozmoq",
+            "yozuv",
+            "yozuvchi",
+            "yozma"
+        ],
+        "answer": 0,
+        "explanation": "'Yozmoq' ish-harakatni bildiradi, nima qilmoq? so'rog'iga javob bo'ladi."
+    },
+    {
+        "q": "'Maktablarimizda' so'zining o'zagi (negizi) qaysi?",
+        "options": [
+            "maktab",
+            "maktabl",
+            "maktabar",
+            "maktabi"
+        ],
+        "answer": 0,
+        "explanation": "So'zdan -lar, -imiz, -da qo'shimchalari ajratilsa, 'maktab' o'zak bo'lib qoladi."
+    },
+    {
+        "q": "Qaysi so'z son so'z turkumiga kiradi?",
+        "options": [
+            "uch",
+            "uchoq",
+            "uchish",
+            "uchrashuv"
+        ],
+        "answer": 0,
+        "explanation": "'Uch' miqdorni bildiradi va necha? so'rog'iga javob bo'ladi."
+    },
+    {
+        "q": "O'zbek tilida nechta kelishik bor?",
+        "options": [
+            "4",
+            "5",
+            "6",
+            "7"
+        ],
+        "answer": 2,
+        "explanation": "Bosh, qaratqich, tushum, jo'nalish, o'rin-payt va chiqish kelishigi: jami 6 ta."
+    },
+    {
+        "q": "Qaratqich kelishigining qo'shimchasi qaysi?",
+        "options": [
+            "-ni",
+            "-ning",
+            "-ga",
+            "-da"
+        ],
+        "answer": 1,
+        "explanation": "Qaratqich kelishigi -ning qo'shimchasi bilan yasaladi: kitobning."
+    },
+    {
+        "q": "'Men kitob___ o'qidim' gapidagi bo'sh joyga qaysi qo'shimcha mos keladi?",
+        "options": [
+            "-ni",
+            "-ga",
+            "-dan",
+            "-ning"
+        ],
+        "answer": 0,
+        "explanation": "Tushum kelishigi -ni: kitobni o'qidim."
+    },
+    {
+        "q": "'Men maktab___ bordim' gapidagi bo'sh joyga qaysi qo'shimcha mos keladi?",
+        "options": [
+            "-ga",
+            "-da",
+            "-dan",
+            "-ni"
+        ],
+        "answer": 0,
+        "explanation": "Jo'nalish kelishigi -ga: maktabga bordim."
+    },
+    {
+        "q": "Alisher Navoiyning 'Xamsa' asari nechta dostondan iborat?",
+        "options": [
+            "3",
+            "4",
+            "5",
+            "6"
+        ],
+        "answer": 2,
+        "explanation": "'Xamsa' besh doston: Hayrat ul-abror, Farhod va Shirin, Layli va Majnun, Sab'ai sayyor, Saddi Iskandariy."
+    },
+    {
+        "q": "'O'tkan kunlar' romanining muallifi kim?",
+        "options": [
+            "Cho'lpon",
+            "Abdulla Qodiriy",
+            "Oybek",
+            "G'afur G'ulom"
+        ],
+        "answer": 1,
+        "explanation": "'O'tkan kunlar' — Abdulla Qodiriyning o'zbek adabiyotidagi birinchi romani."
+    },
+    {
+        "q": "'Kecha va kunduz' romanining muallifi kim?",
+        "options": [
+            "Cho'lpon",
+            "Oybek",
+            "Hamid Olimjon",
+            "Abdulla Qahhor"
+        ],
+        "answer": 0,
+        "explanation": "'Kecha va kunduz' romanini Abdulhamid Sulaymon o'g'li Cho'lpon yozgan."
+    },
+    {
+        "q": "'Qutadg'u bilig' asarining muallifi kim?",
+        "options": [
+            "Mahmud Koshg'ariy",
+            "Yusuf Xos Hojib",
+            "Ahmad Yassaviy",
+            "Alisher Navoiy"
+        ],
+        "answer": 1,
+        "explanation": "'Qutadg'u bilig' (XI asr) muallifi — Yusuf Xos Hojib."
+    }
+]

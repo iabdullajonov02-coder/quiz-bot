@@ -1,0 +1,222 @@
+[
+    {
+        "q": "Natriyning kimyoviy belgisi qaysi?",
+        "options": [
+            "S",
+            "So",
+            "Na",
+            "N"
+        ],
+        "answer": 2,
+        "explanation": "Natriy (lotincha Natrium) belgisi Na."
+    },
+    {
+        "q": "Karbonat angidridning formulasi qaysi?",
+        "options": [
+            "CO",
+            "CO₂",
+            "C₂O",
+            "H₂CO₃"
+        ],
+        "answer": 1,
+        "explanation": "Karbonat angidrid (uglerod(IV) oksid) — CO₂."
+    },
+    {
+        "q": "Kislorodning tartib raqami nechaga teng?",
+        "options": [
+            "6",
+            "8",
+            "16",
+            "10"
+        ],
+        "answer": 1,
+        "explanation": "Kislorod davriy jadvalda 8-element (Z = 8)."
+    },
+    {
+        "q": "Neytral eritmaning pH qiymati nechaga teng?",
+        "options": [
+            "0",
+            "7",
+            "10",
+            "14"
+        ],
+        "answer": 1,
+        "explanation": "pH = 7 neytral muhit, 7 dan kichik kislotali, katta ishqoriy."
+    },
+    {
+        "q": "NaCl molekulasida qanday kimyoviy bog'lanish bor?",
+        "options": [
+            "Kovalent qutbli",
+            "Kovalent qutbsiz",
+            "Ion",
+            "Metall"
+        ],
+        "answer": 2,
+        "explanation": "Metall (Na) va metallmas (Cl) orasida ion bog'lanish hosil bo'ladi."
+    },
+    {
+        "q": "H₂SO₄ ning molyar massasi qancha?",
+        "options": [
+            "96 g/mol",
+            "98 g/mol",
+            "100 g/mol",
+            "64 g/mol"
+        ],
+        "answer": 1,
+        "explanation": "2·1 + 32 + 4·16 = 98 g/mol."
+    },
+    {
+        "q": "Cl⁻ ionida nechta elektron bor? (Cl ning tartib raqami 17)",
+        "options": [
+            "17",
+            "18",
+            "16",
+            "19"
+        ],
+        "answer": 1,
+        "explanation": "Neytral atomda 17 ta, anion hosil bo'lishda 1 ta elektron qo'shiladi: 18."
+    },
+    {
+        "q": "Qaysi element ishqoriy metallarga kiradi?",
+        "options": [
+            "Mg",
+            "Ca",
+            "K",
+            "Al"
+        ],
+        "answer": 2,
+        "explanation": "Kaliy (K) I A guruh elementi, ya'ni ishqoriy metall."
+    },
+    {
+        "q": "2H₂ + O₂ → 2H₂O reaksiyasi qaysi turga kiradi?",
+        "options": [
+            "Parchalanish",
+            "Birikish",
+            "Almashinish",
+            "O'rin olish"
+        ],
+        "answer": 1,
+        "explanation": "Ikki moddadan bitta murakkab modda hosil bo'lgani uchun birikish reaksiyasi."
+    },
+    {
+        "q": "Rux xlorid kislota bilan reaksiyaga kirishganda qaysi gaz ajraladi?",
+        "options": [
+            "Kislorod",
+            "Vodorod",
+            "Karbonat angidrid",
+            "Xlor"
+        ],
+        "answer": 1,
+        "explanation": "Zn + 2HCl → ZnCl₂ + H₂↑."
+    },
+    {
+        "q": "Avogadro soni qaysi javobda to'g'ri berilgan?",
+        "options": [
+            "6,02·10²³",
+            "6,02·10²⁰",
+            "3,01·10²³",
+            "1,6·10⁻¹⁹"
+        ],
+        "answer": 0,
+        "explanation": "1 mol modda tarkibida 6,02·10²³ ta zarracha bor."
+    },
+    {
+        "q": "Normal sharoitda 1 mol har qanday gazning hajmi qancha?",
+        "options": [
+            "11,2 l",
+            "22,4 l",
+            "24,5 l",
+            "44,8 l"
+        ],
+        "answer": 1,
+        "explanation": "Molyar hajm Vm = 22,4 l/mol."
+    },
+    {
+        "q": "Eng oddiy alkan qaysi?",
+        "options": [
+            "Etilen",
+            "Metan",
+            "Asetilen",
+            "Benzol"
+        ],
+        "answer": 1,
+        "explanation": "Metan CH₄ — eng oddiy to'yingan uglevodorod."
+    },
+    {
+        "q": "Qaysi modda kislota hisoblanadi?",
+        "options": [
+            "NaOH",
+            "HNO₃",
+            "NaCl",
+            "CaO"
+        ],
+        "answer": 1,
+        "explanation": "HNO₃ (nitrat kislota) dissotsiyalanganda H⁺ ionlari hosil qiladi."
+    },
+    {
+        "q": "Suv (H₂O) tarkibida kislorodning massa ulushi taxminan qancha?",
+        "options": [
+            "11,1%",
+            "88,9%",
+            "50%",
+            "66,7%"
+        ],
+        "answer": 1,
+        "explanation": "16 / 18 ≈ 0,889, ya'ni 88,9%."
+    },
+    {
+        "q": "Fe + CuSO₄ → FeSO₄ + Cu reaksiyasida oksidlovchi qaysi?",
+        "options": [
+            "Fe",
+            "Cu²⁺",
+            "SO₄²⁻",
+            "Fe²⁺"
+        ],
+        "answer": 1,
+        "explanation": "Cu²⁺ elektron biriktirib Cu⁰ ga aylanadi, ya'ni qaytariladi, demak u oksidlovchi."
+    },
+    {
+        "q": "²³Na izotopi yadrosida nechta neytron bor? (Na ning tartib raqami 11)",
+        "options": [
+            "11",
+            "12",
+            "23",
+            "10"
+        ],
+        "answer": 1,
+        "explanation": "Neytronlar soni = massa soni − protonlar soni = 23 − 11 = 12."
+    },
+    {
+        "q": "Al₂O₃ da alyuminiyning valentligi nechaga teng?",
+        "options": [
+            "2",
+            "3",
+            "4",
+            "6"
+        ],
+        "answer": 1,
+        "explanation": "Kislorod II valentli: 3·2 = 6, 6 / 2 atom Al = III."
+    },
+    {
+        "q": "10 g NaOH 90 g suvda eritildi. Eritmadagi moddaning massa ulushi qancha?",
+        "options": [
+            "9%",
+            "10%",
+            "11%",
+            "1%"
+        ],
+        "answer": 1,
+        "explanation": "ω = 10 / (10 + 90) · 100% = 10%."
+    },
+    {
+        "q": "Spirtlar (alkogollar) uchun xos funksional guruh qaysi?",
+        "options": [
+            "–COOH",
+            "–OH",
+            "–CHO",
+            "–NH₂"
+        ],
+        "answer": 1,
+        "explanation": "Spirtlarda gidroksil guruhi –OH bo'ladi."
+    }
+]

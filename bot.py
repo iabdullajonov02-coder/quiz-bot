@@ -1,0 +1,437 @@
+import asyncio
+import logging
+
+from aiogram import Bot, Dispatcher, F
+from aiogram.filters import Command, CommandStart
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram.types import CallbackQuery, Message, WebAppInfo
+from aiogram.utils.keyboard import InlineKeyboardBuilder
+
+import ai
+import bank
+import db
+from config import AI_ENABLED, BOT_TOKEN, GAME_URL
+
+logging.basicConfig(level=logging.INFO)
+dp = Dispatcher(storage=MemoryStorage())
+
+
+class S(StatesGroup):
+    testing = State()
+    tutor = State()
+
+
+EXAMS = {"cefr": "CEFR", "toefl": "TOEFL", "sat": "SAT", "natcert": None}
+
+SUBJECTS = {
+    "natcert": {
+        "english": {"uz": "Ingliz tili", "en": "English"},
+        "math": {"uz": "Matematika", "en": "Mathematics"},
+        "physics": {"uz": "Fizika", "en": "Physics"},
+        "native": {"uz": "Ona tili", "en": "Native language (Uzbek)"},
+        "chemistry": {"uz": "Kimyo", "en": "Chemistry"},
+        "biology": {"uz": "Biologiya", "en": "Biology"},
+        "history": {"uz": "Tarix", "en": "History"},
+    },
+    "sat": {
+        "math": {"uz": "Matematika", "en": "Math"},
+        "rw": {"uz": "Reading & Writing", "en": "Reading & Writing"},
+    },
+}
+
+TXT = {
+    "uz": {
+        "choose_lang": "Tilni tanlang / Choose language:",
+        "menu": "Asosiy menyu. Nimani xohlaysiz?",
+        "b_test": "📝 Daraja aniqlash testi",
+        "b_ask": "🤖 Savol berish (bot)",
+        "b_results": "📊 Natijalarim",
+        "b_lang": "🌐 Tilni o'zgartirish",
+        "b_game": "🎮 O'yin",
+        "b_back": "⬅️ Menyu",
+        "choose_exam": "Qaysi imtihon bo'yicha test topshirasiz?",
+        "exam_natcert": "Milliy sertifikat",
+        "choose_subject": "Fanni tanlang:",
+        "generating": "⏳ Savollar tayyorlanmoqda, biroz kuting...",
+        "gen_fail": "❌ Savollarni tayyorlab bo'lmadi. Keyinroq qayta urinib ko'ring.",
+        "q": "Savol",
+        "right": "✅ To'g'ri!",
+        "wrong": "❌ Noto'g'ri. To'g'ri javob:",
+        "next": "Keyingisi ➡️",
+        "finish": "Natijani ko'rish 🏁",
+        "result": "🏁 Test tugadi!",
+        "score": "Natija",
+        "level": "Daraja",
+        "approx": "Eslatma: bu taxminiy baho, rasmiy imtihon natijasi emas.",
+        "ask_intro": "Savolingizni yozing. Men faqat o'quv fanlari bo'yicha javob beraman. Menyuga qaytish: /menu",
+        "thinking": "⏳ Javob tayyorlanmoqda...",
+        "ai_fail": "❌ Xatolik yuz berdi, keyinroq urinib ko'ring.",
+        "no_results": "Hali test topshirmagansiz.",
+        "results_title": "📊 So'nggi natijalaringiz:",
+        "use_menu": "Menyuga qaytish: /menu",
+        "test_active": "Test davom etmoqda. Javob variantlaridan birini tanlang.",
+        "soon": "🛠 Bu bo'lim tez orada qo'shiladi. Hozircha CEFR testini sinab ko'ring.",
+        "ai_off": "🛠 Savol-javob rejimi hozircha o'chirilgan. Tez orada ishga tushadi.",
+    },
+    "en": {
+        "choose_lang": "Tilni tanlang / Choose language:",
+        "menu": "Main menu. What would you like to do?",
+        "b_test": "📝 Level test",
+        "b_ask": "🤖 Ask a question (bot)",
+        "b_results": "📊 My results",
+        "b_lang": "🌐 Change language",
+        "b_game": "🎮 Game",
+        "b_back": "⬅️ Menu",
+        "choose_exam": "Which exam do you want to take a test for?",
+        "exam_natcert": "National certificate",
+        "choose_subject": "Choose a subject:",
+        "generating": "⏳ Preparing questions, please wait...",
+        "gen_fail": "❌ Could not prepare the questions. Please try again later.",
+        "q": "Question",
+        "right": "✅ Correct!",
+        "wrong": "❌ Wrong. Correct answer:",
+        "next": "Next ➡️",
+        "finish": "See result 🏁",
+        "result": "🏁 Test finished!",
+        "score": "Score",
+        "level": "Level",
+        "approx": "Note: this is an approximate estimate, not an official exam result.",
+        "ask_intro": "Type your question. I only answer academic subjects. Back to menu: /menu",
+        "thinking": "⏳ Preparing an answer...",
+        "ai_fail": "❌ Something went wrong, please try again later.",
+        "no_results": "You haven't taken any test yet.",
+        "results_title": "📊 Your latest results:",
+        "use_menu": "Back to menu: /menu",
+        "test_active": "A test is in progress. Please choose one of the answer options.",
+        "soon": "🛠 This section is coming soon. For now, try the CEFR test.",
+        "ai_off": "🛠 The Q&A mode is switched off for now. It will be available soon.",
+    },
+}
+
+LETTERS = "ABCD"
+CEFR_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"]
+
+
+def t(lang: str, key: str) -> str:
+    return TXT[lang][key]
+
+
+def lang_of(user_id: int) -> str:
+    return db.get_lang(user_id) or "uz"
+
+
+def exam_name(exam: str, lang: str) -> str:
+    return EXAMS[exam] or t(lang, "exam_natcert")
+
+
+def subject_name(exam: str, subject: str, lang: str) -> str:
+    if exam in SUBJECTS and subject in SUBJECTS[exam]:
+        return SUBJECTS[exam][subject][lang]
+    return "English"
+
+
+def kb_lang():
+    b = InlineKeyboardBuilder()
+    b.button(text="🇺🇿 O'zbekcha", callback_data="lang:uz")
+    b.button(text="🇬🇧 English", callback_data="lang:en")
+    b.adjust(2)
+    return b.as_markup()
+
+
+def kb_menu(lang: str):
+    b = InlineKeyboardBuilder()
+    b.button(text=t(lang, "b_test"), callback_data="menu:test")
+    b.button(text=t(lang, "b_ask"), callback_data="menu:ask")
+    b.button(text=t(lang, "b_results"), callback_data="menu:results")
+    if GAME_URL:
+        b.button(text=t(lang, "b_game"), web_app=WebAppInfo(url=GAME_URL))
+    b.button(text=t(lang, "b_lang"), callback_data="menu:lang")
+    b.adjust(1)
+    return b.as_markup()
+
+
+def kb_back(lang: str):
+    b = InlineKeyboardBuilder()
+    b.button(text=t(lang, "b_back"), callback_data="menu:home")
+    return b.as_markup()
+
+
+# ---------- start / menu ----------
+
+
+@dp.message(CommandStart())
+async def cmd_start(m: Message, state: FSMContext):
+    await state.clear()
+    if db.get_lang(m.from_user.id) is None:
+        await m.answer(t("uz", "choose_lang"), reply_markup=kb_lang())
+    else:
+        lang = lang_of(m.from_user.id)
+        await m.answer(t(lang, "menu"), reply_markup=kb_menu(lang))
+
+
+@dp.message(Command("menu"))
+async def cmd_menu(m: Message, state: FSMContext):
+    await state.clear()
+    lang = lang_of(m.from_user.id)
+    await m.answer(t(lang, "menu"), reply_markup=kb_menu(lang))
+
+
+@dp.callback_query(F.data.startswith("lang:"))
+async def cb_lang(cb: CallbackQuery, state: FSMContext):
+    lang = cb.data.split(":")[1]
+    db.set_lang(cb.from_user.id, lang)
+    await state.clear()
+    await cb.message.edit_text(t(lang, "menu"), reply_markup=kb_menu(lang))
+    await cb.answer()
+
+
+@dp.callback_query(F.data == "menu:home")
+async def cb_home(cb: CallbackQuery, state: FSMContext):
+    await state.clear()
+    lang = lang_of(cb.from_user.id)
+    await cb.message.edit_text(t(lang, "menu"), reply_markup=kb_menu(lang))
+    await cb.answer()
+
+
+@dp.callback_query(F.data == "menu:lang")
+async def cb_change_lang(cb: CallbackQuery):
+    await cb.message.edit_text(t("uz", "choose_lang"), reply_markup=kb_lang())
+    await cb.answer()
+
+
+@dp.callback_query(F.data == "menu:results")
+async def cb_results(cb: CallbackQuery):
+    lang = lang_of(cb.from_user.id)
+    rows = db.last_results(cb.from_user.id)
+    if not rows:
+        text = t(lang, "no_results")
+    else:
+        lines = [t(lang, "results_title"), ""]
+        for exam, subject, correct, total, level, created in rows:
+            name = exam_name(exam, lang)
+            if exam in SUBJECTS:
+                name += f" / {subject_name(exam, subject, lang)}"
+            lines.append(f"• {name}: {correct}/{total}, {level} ({created[:10]})")
+        text = "\n".join(lines)
+    await cb.message.edit_text(text, reply_markup=kb_back(lang))
+    await cb.answer()
+
+
+# ---------- test flow ----------
+
+
+@dp.callback_query(F.data == "menu:test")
+async def cb_test(cb: CallbackQuery):
+    lang = lang_of(cb.from_user.id)
+    b = InlineKeyboardBuilder()
+    for key in EXAMS:
+        b.button(text=exam_name(key, lang), callback_data=f"exam:{key}")
+    b.button(text=t(lang, "b_back"), callback_data="menu:home")
+    b.adjust(2, 2, 1)
+    await cb.message.edit_text(t(lang, "choose_exam"), reply_markup=b.as_markup())
+    await cb.answer()
+
+
+@dp.callback_query(F.data.startswith("exam:"))
+async def cb_exam(cb: CallbackQuery, state: FSMContext):
+    lang = lang_of(cb.from_user.id)
+    exam = cb.data.split(":")[1]
+    if exam in SUBJECTS:
+        b = InlineKeyboardBuilder()
+        for key, names in SUBJECTS[exam].items():
+            b.button(text=names[lang], callback_data=f"subj:{exam}:{key}")
+        b.button(text=t(lang, "b_back"), callback_data="menu:test")
+        b.adjust(2)
+        await cb.message.edit_text(
+            t(lang, "choose_subject"), reply_markup=b.as_markup()
+        )
+        await cb.answer()
+    else:
+        await begin_test(cb, state, exam, "english")
+
+
+@dp.callback_query(F.data.startswith("subj:"))
+async def cb_subject(cb: CallbackQuery, state: FSMContext):
+    _, exam, subject = cb.data.split(":")
+    await begin_test(cb, state, exam, subject)
+
+
+async def begin_test(cb: CallbackQuery, state: FSMContext, exam: str, subject: str):
+    lang = lang_of(cb.from_user.id)
+    await cb.answer()
+    if bank.has_bank(exam, subject):
+        questions = bank.load_questions(exam, subject, count=20)
+    elif AI_ENABLED:
+        await cb.message.edit_text(t(lang, "generating"))
+        try:
+            questions = await ai.generate_questions(exam, subject, lang)
+        except Exception:
+            logging.exception("Savol yaratishda xato")
+            await cb.message.edit_text(
+                t(lang, "gen_fail"), reply_markup=kb_back(lang)
+            )
+            return
+    else:
+        await cb.message.edit_text(t(lang, "soon"), reply_markup=kb_back(lang))
+        return
+    await state.set_state(S.testing)
+    await state.update_data(
+        exam=exam, subject=subject, questions=questions, idx=0, correct=0, levels={}
+    )
+    await send_question(cb.message, state, lang)
+
+
+async def send_question(msg: Message, state: FSMContext, lang: str):
+    data = await state.get_data()
+    i, qs = data["idx"], data["questions"]
+    q = qs[i]
+    body = f"{t(lang, 'q')} {i + 1}/{len(qs)}\n\n{q['q']}\n\n"
+    body += "\n".join(f"{LETTERS[k]}) {o}" for k, o in enumerate(q["options"]))
+    b = InlineKeyboardBuilder()
+    for k in range(4):
+        b.button(text=LETTERS[k], callback_data=f"ans:{k}")
+    b.adjust(4)
+    await msg.edit_text(body, reply_markup=b.as_markup())
+
+
+@dp.callback_query(S.testing, F.data.startswith("ans:"))
+async def cb_answer(cb: CallbackQuery, state: FSMContext):
+    lang = lang_of(cb.from_user.id)
+    data = await state.get_data()
+    i, qs = data["idx"], data["questions"]
+    q = qs[i]
+    chosen = int(cb.data.split(":")[1])
+    ok = chosen == q["answer"]
+    correct = data["correct"] + (1 if ok else 0)
+    levels = data["levels"]
+    if ok and q["level"]:
+        levels[q["level"]] = levels.get(q["level"], 0) + 1
+    await state.update_data(correct=correct, levels=levels)
+
+    head = t(lang, "right") if ok else (
+        f"{t(lang, 'wrong')} {LETTERS[q['answer']]}) {q['options'][q['answer']]}"
+    )
+    text = f"{t(lang, 'q')} {i + 1}/{len(qs)}\n\n{q['q']}\n\n{head}"
+    expl = q["explanation"]
+    if isinstance(expl, dict):
+        expl = expl.get(lang) or expl.get("en", "")
+    if expl:
+        text += f"\n\n💡 {expl}"
+    last = i + 1 >= len(qs)
+    b = InlineKeyboardBuilder()
+    b.button(text=t(lang, "finish" if last else "next"), callback_data="next")
+    await cb.message.edit_text(text, reply_markup=b.as_markup())
+    await cb.answer()
+
+
+@dp.callback_query(S.testing, F.data == "next")
+async def cb_next(cb: CallbackQuery, state: FSMContext):
+    lang = lang_of(cb.from_user.id)
+    data = await state.get_data()
+    idx = data["idx"] + 1
+    if idx < len(data["questions"]):
+        await state.update_data(idx=idx)
+        await send_question(cb.message, state, lang)
+    else:
+        await finish_test(cb, state, lang, data)
+    await cb.answer()
+
+
+def estimate_level(
+    exam: str, correct: int, total: int, levels: dict, questions: list
+) -> str:
+    pct = round(100 * correct / total)
+    if exam == "cefr":
+        per_level_total = {}
+        for q in questions:
+            per_level_total[q["level"]] = per_level_total.get(q["level"], 0) + 1
+        level = "Pre-A1"
+        for lv in CEFR_ORDER:
+            tot = per_level_total.get(lv, 0)
+            # daraja o'tilgan hisoblanadi: shu darajadagi savollarning kamida yarmi to'g'ri
+            if tot and levels.get(lv, 0) * 2 >= tot:
+                level = lv
+            else:
+                break
+        return level
+    if exam == "toefl":
+        return f"~{round(pct * 1.2)}/120"
+    if exam == "sat":
+        return f"~{200 + round(pct * 6)}/800"
+    return f"{pct}%"
+
+
+async def finish_test(cb: CallbackQuery, state: FSMContext, lang: str, data: dict):
+    exam, subject = data["exam"], data["subject"]
+    total, correct = len(data["questions"]), data["correct"]
+    level = estimate_level(exam, correct, total, data["levels"], data["questions"])
+    db.save_result(cb.from_user.id, exam, subject, correct, total, level)
+    await state.clear()
+    name = exam_name(exam, lang)
+    if exam in SUBJECTS:
+        name += f" / {subject_name(exam, subject, lang)}"
+    text = (
+        f"{t(lang, 'result')}\n\n{name}\n"
+        f"{t(lang, 'score')}: {correct}/{total}\n"
+        f"{t(lang, 'level')}: {level}\n\n{t(lang, 'approx')}"
+    )
+    await cb.message.edit_text(text, reply_markup=kb_menu(lang))
+
+
+@dp.message(S.testing)
+async def msg_during_test(m: Message):
+    await m.answer(t(lang_of(m.from_user.id), "test_active"))
+
+
+# ---------- tutor (Claude) ----------
+
+
+@dp.callback_query(F.data == "menu:ask")
+async def cb_ask(cb: CallbackQuery, state: FSMContext):
+    lang = lang_of(cb.from_user.id)
+    if not AI_ENABLED:
+        await cb.message.edit_text(t(lang, "ai_off"), reply_markup=kb_back(lang))
+        await cb.answer()
+        return
+    await state.set_state(S.tutor)
+    await state.update_data(history=[])
+    await cb.message.edit_text(t(lang, "ask_intro"), reply_markup=kb_back(lang))
+    await cb.answer()
+
+
+@dp.message(S.tutor, F.text)
+async def msg_tutor(m: Message, state: FSMContext):
+    lang = lang_of(m.from_user.id)
+    data = await state.get_data()
+    history = data.get("history", [])
+    wait = await m.answer(t(lang, "thinking"))
+    try:
+        answer = await ai.ask_tutor(m.text[:2000], lang, history)
+    except Exception:
+        logging.exception("Claude xatosi")
+        await wait.edit_text(t(lang, "ai_fail"))
+        return
+    history += [
+        {"role": "user", "content": m.text[:2000]},
+        {"role": "assistant", "content": answer},
+    ]
+    await state.update_data(history=history[-8:])
+    await wait.edit_text(answer[:4000])
+
+
+@dp.message()
+async def fallback(m: Message):
+    lang = lang_of(m.from_user.id)
+    await m.answer(t(lang, "use_menu"))
+
+
+async def main():
+    db.init_db()
+    bot = Bot(BOT_TOKEN)
+    await dp.start_polling(bot)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
