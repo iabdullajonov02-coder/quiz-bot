@@ -6,7 +6,14 @@ from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.storage.memory import MemoryStorage
-from aiogram.types import CallbackQuery, Message, WebAppInfo
+from aiogram.types import (
+    CallbackQuery,
+    KeyboardButton,
+    Message,
+    ReplyKeyboardMarkup,
+    ReplyKeyboardRemove,
+    WebAppInfo,
+)
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 import ai
@@ -21,6 +28,8 @@ dp = Dispatcher(storage=MemoryStorage())
 class S(StatesGroup):
     testing = State()
     tutor = State()
+    reg_name = State()
+    reg_phone = State()
 
 
 EXAMS = {"cefr": "CEFR", "toefl": "TOEFL", "sat": "SAT", "natcert": None}
@@ -74,6 +83,21 @@ TXT = {
         "test_active": "Test davom etmoqda. Javob variantlaridan birini tanlang.",
         "soon": "🛠 Bu bo'lim tez orada qo'shiladi. Hozircha CEFR testini sinab ko'ring.",
         "ai_off": "🛠 Savol-javob rejimi hozircha o'chirilgan. Tez orada ishga tushadi.",
+        "b_profile": "👤 Profil",
+        "b_edit": "✏️ Tahrirlash",
+        "b_share_phone": "📱 Raqamni yuborish",
+        "ask_name": "Ro'yxatdan o'tish uchun ismingizni kiriting:",
+        "ask_phone": "Endi mobil raqamingizni yuboring. Tugmani bosing yoki +998901234567 ko'rinishida yozing.",
+        "bad_name": "Ism 2 tadan 50 tagacha belgidan iborat bo'lishi kerak. Qaytadan kiriting:",
+        "bad_phone": "Raqam noto'g'ri. Qaytadan kiriting (masalan: +998901234567) yoki tugmani bosing.",
+        "own_contact": "Iltimos, faqat o'zingizning raqamingizni yuboring.",
+        "saved": "✅ Profil saqlandi!",
+        "profile_title": "👤 Profilingiz",
+        "p_name": "Ism",
+        "p_phone": "Telefon",
+        "p_best": "🏆 Eng yuqori natija",
+        "p_cefr": "🎓 Eng yuqori CEFR darajasi",
+        "p_none": "Eng yuqori natija: hali test topshirmagansiz.",
     },
     "en": {
         "choose_lang": "Tilni tanlang / Choose language:",
@@ -107,6 +131,21 @@ TXT = {
         "test_active": "A test is in progress. Please choose one of the answer options.",
         "soon": "🛠 This section is coming soon. For now, try the CEFR test.",
         "ai_off": "🛠 The Q&A mode is switched off for now. It will be available soon.",
+        "b_profile": "👤 Profile",
+        "b_edit": "✏️ Edit",
+        "b_share_phone": "📱 Share phone number",
+        "ask_name": "To register, please enter your name:",
+        "ask_phone": "Now send your mobile number. Tap the button or type it like +998901234567.",
+        "bad_name": "The name must be 2 to 50 characters long. Please try again:",
+        "bad_phone": "Invalid number. Try again (e.g. +998901234567) or tap the button.",
+        "own_contact": "Please share your own phone number only.",
+        "saved": "✅ Profile saved!",
+        "profile_title": "👤 Your profile",
+        "p_name": "Name",
+        "p_phone": "Phone",
+        "p_best": "🏆 Best result",
+        "p_cefr": "🎓 Highest CEFR level",
+        "p_none": "Best result: you haven't taken any test yet.",
     },
 }
 
@@ -145,6 +184,7 @@ def kb_menu(lang: str):
     b.button(text=t(lang, "b_test"), callback_data="menu:test")
     b.button(text=t(lang, "b_ask"), callback_data="menu:ask")
     b.button(text=t(lang, "b_results"), callback_data="menu:results")
+    b.button(text=t(lang, "b_profile"), callback_data="menu:profile")
     if GAME_URL:
         b.button(text=t(lang, "b_game"), web_app=WebAppInfo(url=GAME_URL))
     b.button(text=t(lang, "b_lang"), callback_data="menu:lang")
@@ -161,13 +201,22 @@ def kb_back(lang: str):
 # ---------- start / menu ----------
 
 
+async def start_registration(m: Message, state: FSMContext, lang: str):
+    """Ism so'raydi (ro'yxatdan o'tishning 1-qadami)."""
+    await state.set_state(S.reg_name)
+    await m.answer(t(lang, "ask_name"), reply_markup=ReplyKeyboardRemove())
+
+
 @dp.message(CommandStart())
 async def cmd_start(m: Message, state: FSMContext):
     await state.clear()
     if db.get_lang(m.from_user.id) is None:
         await m.answer(t("uz", "choose_lang"), reply_markup=kb_lang())
+        return
+    lang = lang_of(m.from_user.id)
+    if db.get_profile(m.from_user.id) is None:
+        await start_registration(m, state, lang)
     else:
-        lang = lang_of(m.from_user.id)
         await m.answer(t(lang, "menu"), reply_markup=kb_menu(lang))
 
 
@@ -175,7 +224,10 @@ async def cmd_start(m: Message, state: FSMContext):
 async def cmd_menu(m: Message, state: FSMContext):
     await state.clear()
     lang = lang_of(m.from_user.id)
-    await m.answer(t(lang, "menu"), reply_markup=kb_menu(lang))
+    if db.get_profile(m.from_user.id) is None:
+        await start_registration(m, state, lang)
+    else:
+        await m.answer(t(lang, "menu"), reply_markup=kb_menu(lang))
 
 
 @dp.callback_query(F.data.startswith("lang:"))
@@ -183,7 +235,114 @@ async def cb_lang(cb: CallbackQuery, state: FSMContext):
     lang = cb.data.split(":")[1]
     db.set_lang(cb.from_user.id, lang)
     await state.clear()
-    await cb.message.edit_text(t(lang, "menu"), reply_markup=kb_menu(lang))
+    if db.get_profile(cb.from_user.id) is None:
+        await cb.message.edit_text(t(lang, "ask_name"))
+        await state.set_state(S.reg_name)
+    else:
+        await cb.message.edit_text(t(lang, "menu"), reply_markup=kb_menu(lang))
+    await cb.answer()
+
+
+# ---------- profil ----------
+
+
+def normalize_phone(raw: str):
+    """+998 90 123-45-67 -> +998901234567. Noto'g'ri bo'lsa None."""
+    cleaned = "".join(ch for ch in raw if ch.isdigit() or ch == "+")
+    digits = cleaned.lstrip("+")
+    if not digits.isdigit() or not 9 <= len(digits) <= 15:
+        return None
+    # 9 xonali mahalliy raqam (90 123 45 67) bo'lsa, O'zbekiston kodini qo'shamiz
+    if len(digits) == 9:
+        digits = "998" + digits
+    return "+" + digits
+
+
+@dp.message(S.reg_name, F.text)
+async def reg_name(m: Message, state: FSMContext):
+    lang = lang_of(m.from_user.id)
+    name = " ".join(m.text.split())
+    if not 2 <= len(name) <= 50 or name.startswith("/"):
+        await m.answer(t(lang, "bad_name"))
+        return
+    await state.update_data(name=name)
+    await state.set_state(S.reg_phone)
+    kb = ReplyKeyboardMarkup(
+        keyboard=[[KeyboardButton(text=t(lang, "b_share_phone"), request_contact=True)]],
+        resize_keyboard=True,
+        one_time_keyboard=True,
+    )
+    await m.answer(t(lang, "ask_phone"), reply_markup=kb)
+
+
+@dp.message(S.reg_phone)
+async def reg_phone(m: Message, state: FSMContext):
+    lang = lang_of(m.from_user.id)
+    if m.contact:
+        # Boshqa odamning kontaktini qabul qilmaymiz
+        if m.contact.user_id != m.from_user.id:
+            await m.answer(t(lang, "own_contact"))
+            return
+        phone = normalize_phone(m.contact.phone_number)
+    elif m.text:
+        phone = normalize_phone(m.text)
+    else:
+        phone = None
+    if phone is None:
+        await m.answer(t(lang, "bad_phone"))
+        return
+    data = await state.get_data()
+    db.save_profile(m.from_user.id, data["name"], phone)
+    await state.clear()
+    await m.answer(t(lang, "saved"), reply_markup=ReplyKeyboardRemove())
+    await m.answer(t(lang, "menu"), reply_markup=kb_menu(lang))
+
+
+@dp.callback_query(F.data == "menu:profile")
+async def cb_profile(cb: CallbackQuery, state: FSMContext):
+    lang = lang_of(cb.from_user.id)
+    uid = cb.from_user.id
+    profile = db.get_profile(uid)
+    if profile is None:
+        await cb.answer()
+        await cb.message.edit_text(t(lang, "ask_name"))
+        await state.set_state(S.reg_name)
+        return
+    name, phone = profile
+    lines = [
+        t(lang, "profile_title"),
+        "",
+        f"{t(lang, 'p_name')}: {name}",
+        f"{t(lang, 'p_phone')}: {phone}",
+        "",
+    ]
+    best = db.best_result(uid)
+    if best:
+        exam, subject, correct, total, level = best
+        label = exam_name(exam, lang)
+        if exam in SUBJECTS:
+            label += f" / {subject_name(exam, subject, lang)}"
+        pct = round(100 * correct / total)
+        lines.append(f"{t(lang, 'p_best')}: {label}")
+        lines.append(f"{correct}/{total} ({pct}%), {level}")
+        cefr = db.best_cefr(uid)
+        if cefr:
+            lines.append(f"{t(lang, 'p_cefr')}: {cefr}")
+    else:
+        lines.append(t(lang, "p_none"))
+    b = InlineKeyboardBuilder()
+    b.button(text=t(lang, "b_edit"), callback_data="profile:edit")
+    b.button(text=t(lang, "b_back"), callback_data="menu:home")
+    b.adjust(1)
+    await cb.message.edit_text("\n".join(lines), reply_markup=b.as_markup())
+    await cb.answer()
+
+
+@dp.callback_query(F.data == "profile:edit")
+async def cb_profile_edit(cb: CallbackQuery, state: FSMContext):
+    lang = lang_of(cb.from_user.id)
+    await state.set_state(S.reg_name)
+    await cb.message.edit_text(t(lang, "ask_name"))
     await cb.answer()
 
 
@@ -422,8 +581,11 @@ async def msg_tutor(m: Message, state: FSMContext):
 
 
 @dp.message()
-async def fallback(m: Message):
+async def fallback(m: Message, state: FSMContext):
     lang = lang_of(m.from_user.id)
+    if db.get_profile(m.from_user.id) is None:
+        await start_registration(m, state, lang)
+        return
     await m.answer(t(lang, "use_menu"))
 
 
