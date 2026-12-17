@@ -10,6 +10,7 @@ CEFR, TOEFL, SAT va Milliy sertifikat bo'yicha daraja aniqlash testlari va Claud
 3. `.env.example` faylidan `.env` nomli nusxa yarating va to'ldiring:
    - `BOT_TOKEN`: Telegramdagi @BotFather orqali olinadi
    - `ANTHROPIC_API_KEY`: console.anthropic.com saytidan olinadi
+   - `ANTHROPIC_MODEL`: ixtiyoriy (standart: `claude-sonnet-5-5`)
 4. Botni ishga tushiring:
    `python bot.py`
 5. Telegramda botingizni oching va `/start` bosing.

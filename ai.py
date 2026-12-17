@@ -1,13 +1,18 @@
 import json
 import logging
-import google.generativeai as genai
 
-from config import AI_ENABLED, GEMINI_API_KEY, GEMINI_MODEL
+from anthropic import AsyncAnthropic
+
+from config import AI_ENABLED, ANTHROPIC_API_KEY, ANTHROPIC_MODEL
 
 logger = logging.getLogger(__name__)
 
-if AI_ENABLED:
-    genai.configure(api_key=GEMINI_API_KEY)
+# Kalit bo'lmasa klient yaratilmaydi (bot AI'siz ham ishlayveradi)
+client = (
+    AsyncAnthropic(api_key=ANTHROPIC_API_KEY, timeout=60.0, max_retries=2)
+    if AI_ENABLED
+    else None
+)
 
 LANG_NAMES = {"uz": "Uzbek (Latin script)", "en": "English"}
 
@@ -26,24 +31,21 @@ the student to ask a study question instead.
 
 
 async def ask_tutor(text: str, lang: str, history: list) -> str:
-    logger.info("Gemini so'rov yuborilmoqda (model=%s)...", GEMINI_MODEL)
-    model = genai.GenerativeModel(
-        model_name=GEMINI_MODEL,
-        system_instruction=TUTOR_SYSTEM.format(lang=LANG_NAMES[lang]),
-    )
+    logger.info("Claude so'rov yuborilmoqda (model=%s)...", ANTHROPIC_MODEL)
+    messages = [
+        {"role": h["role"], "content": h["content"]} for h in history
+    ] + [{"role": "user", "content": text}]
 
-    gemini_history = []
-    for h in history:
-        role = "user" if h["role"] == "user" else "model"
-        gemini_history.append({"role": role, "parts": [h["content"]]})
-
-    chat = model.start_chat(history=gemini_history)
-    response = await chat.send_message_async(
-        text,
-        request_options={"timeout": 20},
+    response = await client.messages.create(
+        model=ANTHROPIC_MODEL,
+        max_tokens=1500,
+        system=TUTOR_SYSTEM.format(lang=LANG_NAMES[lang]),
+        messages=messages,
     )
-    reply = (response.text or "").strip()
-    logger.info("Gemini javob qaytardi (uzunligi=%d)", len(reply))
+    reply = "".join(b.text for b in response.content if b.type == "text").strip()
+    if not reply:
+        raise ValueError("Claude bo'sh javob qaytardi")
+    logger.info("Claude javob qaytardi (uzunligi=%d)", len(reply))
     return reply
 
 
@@ -123,19 +125,21 @@ async def generate_questions(exam: str, subject: str, lang: str):
         level_hint=level_hint,
     )
 
-    model = genai.GenerativeModel(model_name=GEMINI_MODEL)
-    response = await model.generate_content_async(
-        prompt,
-        request_options={"timeout": 30},
+    response = await client.messages.create(
+        model=ANTHROPIC_MODEL,
+        max_tokens=8000,
+        messages=[{"role": "user", "content": prompt}],
     )
-    raw = response.text or ""
+    raw = "".join(b.text for b in response.content if b.type == "text")
     data = _extract_json(raw)
 
     questions = []
     for item in data:
+        if not isinstance(item, dict) or "q" not in item:
+            continue
         opts = item.get("options", [])
         ans = item.get("answer")
-        if len(opts) != 4 or not isinstance(ans, int) or not 0 <= ans <= 3:
+        if len(opts) != 4 or not isinstance(ans, int) or isinstance(ans, bool) or not 0 <= ans <= 3:
             continue
         questions.append(
             {

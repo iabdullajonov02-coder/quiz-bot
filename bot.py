@@ -580,6 +580,12 @@ async def msg_tutor(m: Message, state: FSMContext):
     await wait.edit_text(answer[:4000])
 
 
+@dp.callback_query()
+async def stale_callback(cb: CallbackQuery):
+    """Eskirgan tugma (masalan, bot qayta ishga tushgandan keyin) bosilsa."""
+    await cb.answer("Menyuga qaytish: /menu", show_alert=True)
+
+
 @dp.message()
 async def fallback(m: Message, state: FSMContext):
     lang = lang_of(m.from_user.id)

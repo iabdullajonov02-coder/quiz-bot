@@ -16,14 +16,23 @@ def _file_for(exam: str, subject: str) -> Path:
     return DIR / f"{exam}_{subject}.json"
 
 
+def _read(exam: str, subject: str):
+    try:
+        data = json.loads(_file_for(exam, subject).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, list) and data else None
+
+
 def has_bank(exam: str, subject: str) -> bool:
-    return _file_for(exam, subject).exists()
+    """Fayl bor, bo'sh emas va to'g'ri JSON bo'lsagina True."""
+    return _read(exam, subject) is not None
 
 
 def load_questions(exam: str, subject: str, count: int = 15):
     """Savollarni o'qiydi. CEFR uchun tartib saqlanadi (A1 dan C2 gacha),
     boshqalar uchun aralashtiriladi va 'count' tasi olinadi."""
-    data = json.loads(_file_for(exam, subject).read_text(encoding="utf-8"))
+    data = _read(exam, subject) or []
     if exam != "cefr":
         random.shuffle(data)
         data = data[:count]
