@@ -28,6 +28,7 @@ dp = Dispatcher(storage=MemoryStorage())
 class S(StatesGroup):
     testing = State()
     tutor = State()
+    lesson = State()
     reg_name = State()
     reg_phone = State()
 
@@ -83,6 +84,11 @@ TXT = {
         "test_active": "Test davom etmoqda. Javob variantlaridan birini tanlang.",
         "soon": "🛠 Bu bo'lim tez orada qo'shiladi. Hozircha CEFR testini sinab ko'ring.",
         "ai_off": "🛠 Savol-javob rejimi hozircha o'chirilgan. Tez orada ishga tushadi.",
+        "b_lesson": "📚 Darslik",
+        "lesson_choose": "Qaysi fandan dars konspekti kerak?",
+        "lesson_topic": "📚 {subject}\n\nMavzuni yozing (masalan: Kvadrat tenglamalar). Menyuga qaytish: /menu",
+        "lesson_wait": "⏳ Dars tayyorlanmoqda...",
+        "lesson_next": "Yana mavzu yozishingiz mumkin yoki menyuga qayting.",
         "b_profile": "👤 Profil",
         "b_edit": "✏️ Tahrirlash",
         "b_share_phone": "📱 Raqamni yuborish",
@@ -131,6 +137,11 @@ TXT = {
         "test_active": "A test is in progress. Please choose one of the answer options.",
         "soon": "🛠 This section is coming soon. For now, try the CEFR test.",
         "ai_off": "🛠 The Q&A mode is switched off for now. It will be available soon.",
+        "b_lesson": "📚 Textbook",
+        "lesson_choose": "Which subject do you need a lesson summary for?",
+        "lesson_topic": "📚 {subject}\n\nType a topic (e.g. Quadratic equations). Back to menu: /menu",
+        "lesson_wait": "⏳ Preparing the lesson...",
+        "lesson_next": "You can type another topic or go back to the menu.",
         "b_profile": "👤 Profile",
         "b_edit": "✏️ Edit",
         "b_share_phone": "📱 Share phone number",
@@ -147,6 +158,18 @@ TXT = {
         "p_cefr": "🎓 Highest CEFR level",
         "p_none": "Best result: you haven't taken any test yet.",
     },
+}
+
+LESSON_SUBJECTS = {
+    "english": {"uz": "Ingliz tili", "en": "English"},
+    "math": {"uz": "Matematika", "en": "Mathematics"},
+    "physics": {"uz": "Fizika", "en": "Physics"},
+    "native": {"uz": "Ona tili", "en": "Native language (Uzbek)"},
+    "chemistry": {"uz": "Kimyo", "en": "Chemistry"},
+    "biology": {"uz": "Biologiya", "en": "Biology"},
+    "history": {"uz": "Tarix", "en": "History"},
+    "sat_math": {"uz": "SAT Matematika", "en": "SAT Math"},
+    "sat_rw": {"uz": "SAT Reading & Writing", "en": "SAT Reading & Writing"},
 }
 
 LETTERS = "ABCD"
@@ -182,6 +205,7 @@ def kb_lang():
 def kb_menu(lang: str):
     b = InlineKeyboardBuilder()
     b.button(text=t(lang, "b_test"), callback_data="menu:test")
+    b.button(text=t(lang, "b_lesson"), callback_data="menu:lesson")
     b.button(text=t(lang, "b_ask"), callback_data="menu:ask")
     b.button(text=t(lang, "b_results"), callback_data="menu:results")
     b.button(text=t(lang, "b_profile"), callback_data="menu:profile")
@@ -578,6 +602,60 @@ async def msg_tutor(m: Message, state: FSMContext):
     ]
     await state.update_data(history=history[-8:])
     await wait.edit_text(answer[:4000])
+
+
+# ---------- darslik (Claude dars konspekti) ----------
+
+
+@dp.callback_query(F.data == "menu:lesson")
+async def cb_lesson(cb: CallbackQuery, state: FSMContext):
+    lang = lang_of(cb.from_user.id)
+    if not AI_ENABLED:
+        await cb.message.edit_text(t(lang, "ai_off"), reply_markup=kb_back(lang))
+        await cb.answer()
+        return
+    await state.clear()
+    b = InlineKeyboardBuilder()
+    for key, names in LESSON_SUBJECTS.items():
+        b.button(text=names[lang], callback_data=f"lsub:{key}")
+    b.button(text=t(lang, "b_back"), callback_data="menu:home")
+    b.adjust(2)
+    await cb.message.edit_text(t(lang, "lesson_choose"), reply_markup=b.as_markup())
+    await cb.answer()
+
+
+@dp.callback_query(F.data.startswith("lsub:"))
+async def cb_lesson_subject(cb: CallbackQuery, state: FSMContext):
+    lang = lang_of(cb.from_user.id)
+    key = cb.data.split(":")[1]
+    if key not in LESSON_SUBJECTS:
+        await cb.answer()
+        return
+    await state.set_state(S.lesson)
+    await state.update_data(lesson_subject=key)
+    await cb.message.edit_text(
+        t(lang, "lesson_topic").format(subject=LESSON_SUBJECTS[key][lang]),
+        reply_markup=kb_back(lang),
+    )
+    await cb.answer()
+
+
+@dp.message(S.lesson, F.text)
+async def msg_lesson(m: Message, state: FSMContext):
+    lang = lang_of(m.from_user.id)
+    data = await state.get_data()
+    key = data.get("lesson_subject", "english")
+    wait = await m.answer(t(lang, "lesson_wait"))
+    try:
+        text = await ai.generate_lesson(
+            LESSON_SUBJECTS[key]["en"], m.text[:200], lang
+        )
+    except Exception:
+        logging.exception("Dars yaratishda xato")
+        await wait.edit_text(t(lang, "ai_fail"))
+        return
+    await wait.edit_text(text[:4000])
+    await m.answer(t(lang, "lesson_next"), reply_markup=kb_back(lang))
 
 
 @dp.callback_query()
