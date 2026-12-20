@@ -1,5 +1,6 @@
 import asyncio
 import logging
+from urllib.parse import quote
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command, CommandStart
@@ -24,9 +25,13 @@ from config import AI_ENABLED, BOT_TOKEN, GAME_URL
 logging.basicConfig(level=logging.INFO)
 dp = Dispatcher(storage=MemoryStorage())
 
+# Bot username (main() da to'ldiriladi), "do'stga ulashish" havolasi uchun
+BOT_USERNAME = ""
+
 
 class S(StatesGroup):
     testing = State()
+    review = State()
     tutor = State()
     lesson = State()
     reg_name = State()
@@ -75,6 +80,13 @@ TXT = {
         "score": "Natija",
         "level": "Daraja",
         "approx": "Eslatma: bu taxminiy baho, rasmiy imtihon natijasi emas.",
+        "b_review": "🔁 Xatolarni ko'rish ({n})",
+        "b_share": "📤 Do'stga ulashish",
+        "review_title": "🔁 Xato qilingan savol",
+        "your_answer": "Sizning javobingiz",
+        "correct_answer": "To'g'ri javob",
+        "perfect": "🎉 Ajoyib! Hamma javob to'g'ri.",
+        "share_text": "Men {name} bo'yicha testda {correct}/{total} natija oldim! Sen ham o'z darajangni sinab ko'r 👇",
         "ask_intro": "Savolingizni yozing. Men faqat o'quv fanlari bo'yicha javob beraman. Menyuga qaytish: /menu",
         "thinking": "⏳ Javob tayyorlanmoqda...",
         "ai_fail": "❌ Xatolik yuz berdi, keyinroq urinib ko'ring.",
@@ -128,6 +140,13 @@ TXT = {
         "score": "Score",
         "level": "Level",
         "approx": "Note: this is an approximate estimate, not an official exam result.",
+        "b_review": "🔁 Review mistakes ({n})",
+        "b_share": "📤 Share with a friend",
+        "review_title": "🔁 Question you got wrong",
+        "your_answer": "Your answer",
+        "correct_answer": "Correct answer",
+        "perfect": "🎉 Excellent! All answers are correct.",
+        "share_text": "I scored {correct}/{total} on the {name} test! Check your own level too 👇",
         "ask_intro": "Type your question. I only answer academic subjects. Back to menu: /menu",
         "thinking": "⏳ Preparing an answer...",
         "ai_fail": "❌ Something went wrong, please try again later.",
@@ -491,7 +510,18 @@ async def cb_answer(cb: CallbackQuery, state: FSMContext):
     levels = data["levels"]
     if ok and q["level"]:
         levels[q["level"]] = levels.get(q["level"], 0) + 1
-    await state.update_data(correct=correct, levels=levels)
+    wrong = data.get("wrong", [])
+    if not ok:
+        wrong.append(
+            {
+                "q": q["q"],
+                "options": q["options"],
+                "answer": q["answer"],
+                "chosen": chosen,
+                "explanation": q["explanation"],
+            }
+        )
+    await state.update_data(correct=correct, levels=levels, wrong=wrong)
 
     head = t(lang, "right") if ok else (
         f"{t(lang, 'wrong')} {LETTERS[q['answer']]}) {q['options'][q['answer']]}"
@@ -551,7 +581,11 @@ async def finish_test(cb: CallbackQuery, state: FSMContext, lang: str, data: dic
     total, correct = len(data["questions"]), data["correct"]
     level = estimate_level(exam, correct, total, data["levels"], data["questions"])
     db.save_result(cb.from_user.id, exam, subject, correct, total, level)
+    wrong = data.get("wrong", [])
+    # Xatolarni ko'rib chiqish uchun ma'lumotni saqlab qolamiz (holat: review)
     await state.clear()
+    await state.set_state(S.review)
+    await state.update_data(wrong=wrong, ridx=0)
     name = exam_name(exam, lang)
     if exam in SUBJECTS:
         name += f" / {subject_name(exam, subject, lang)}"
@@ -560,7 +594,62 @@ async def finish_test(cb: CallbackQuery, state: FSMContext, lang: str, data: dic
         f"{t(lang, 'score')}: {correct}/{total}\n"
         f"{t(lang, 'level')}: {level}\n\n{t(lang, 'approx')}"
     )
-    await cb.message.edit_text(text, reply_markup=kb_menu(lang))
+    if not wrong:
+        text += f"\n\n{t(lang, 'perfect')}"
+    b = InlineKeyboardBuilder()
+    if wrong:
+        b.button(
+            text=t(lang, "b_review").format(n=len(wrong)), callback_data="rev:start"
+        )
+    if BOT_USERNAME:
+        share = t(lang, "share_text").format(
+            name=name, correct=correct, total=total
+        )
+        b.button(
+            text=t(lang, "b_share"),
+            url=f"https://t.me/share/url?url={quote('https://t.me/' + BOT_USERNAME)}"
+            f"&text={quote(share)}",
+        )
+    b.button(text=t(lang, "b_back"), callback_data="menu:home")
+    b.adjust(1)
+    await cb.message.edit_text(text, reply_markup=b.as_markup())
+
+
+def review_text(lang: str, item: dict, pos: int, total: int) -> str:
+    opts = item["options"]
+    return (
+        f"{t(lang, 'review_title')} {pos}/{total}\n\n{item['q']}\n\n"
+        f"❌ {t(lang, 'your_answer')}: {LETTERS[item['chosen']]}) {opts[item['chosen']]}\n"
+        f"✅ {t(lang, 'correct_answer')}: {LETTERS[item['answer']]}) {opts[item['answer']]}"
+        + (
+            f"\n\n💡 {item['explanation'].get(lang) or item['explanation'].get('en', '')}"
+            if isinstance(item["explanation"], dict) and item["explanation"]
+            else (f"\n\n💡 {item['explanation']}" if item["explanation"] else "")
+        )
+    )
+
+
+@dp.callback_query(S.review, F.data.in_({"rev:start", "rev:next"}))
+async def cb_review(cb: CallbackQuery, state: FSMContext):
+    lang = lang_of(cb.from_user.id)
+    data = await state.get_data()
+    wrong, i = data.get("wrong", []), data.get("ridx", 0)
+    if i >= len(wrong):
+        await cb.answer()
+        return
+    await state.update_data(ridx=i + 1)
+    b = InlineKeyboardBuilder()
+    if i + 1 < len(wrong):
+        b.button(text=t(lang, "next"), callback_data="rev:next")
+    b.button(text=t(lang, "b_back"), callback_data="menu:home")
+    b.adjust(1)
+    text = review_text(lang, wrong[i], i + 1, len(wrong))[:4000]
+    if cb.data == "rev:start":
+        # Natija xabari joyida qoladi, xatolar yangi xabarda chiqadi
+        await cb.message.answer(text, reply_markup=b.as_markup())
+    else:
+        await cb.message.edit_text(text, reply_markup=b.as_markup())
+    await cb.answer()
 
 
 @dp.message(S.testing)
@@ -674,8 +763,10 @@ async def fallback(m: Message, state: FSMContext):
 
 
 async def main():
+    global BOT_USERNAME
     db.init_db()
     bot = Bot(BOT_TOKEN)
+    BOT_USERNAME = (await bot.get_me()).username or ""
     await dp.start_polling(bot)
 
 
