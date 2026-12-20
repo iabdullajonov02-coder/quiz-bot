@@ -20,3 +20,13 @@ if not BOT_TOKEN or BOT_TOKEN.startswith("bu_yerga"):
     raise SystemExit(
         ".env faylida BOT_TOKEN to'ldirilmagan."
     )
+
+# Milliy sertifikat rasmiy daraja chegaralari (Rash modeli bo'yicha ball, 2024-yil 1-martdan).
+# Manbalar: infoedu.uz, sinovtest.uz, edutalim.uz (Vazirlar Mahkamasi 646-son qarori nizomi)
+NATCERT_OFFICIAL = "A+ ≥70 · A 65–69.9 · B+ 60–64.9 · B 55–59.9 · C+ 50–54.9 · C 46–49.9"
+
+# DIQQAT: rasmiy ball Rash modeli bilan hisoblanadi (savol qiyinligi va barcha
+# qatnashchilar natijasiga bog'liq), to'g'ri javoblar foizidan to'g'ridan-to'g'ri
+# chiqmaydi. Quyidagi foiz chegaralari bot uchun TAXMINIY qo'llanma (rasmiy emas),
+# xohlasangiz shu yerda o'zgartiring: (minimal foiz, daraja), kattadan kichikka.
+NATCERT_PCT_LEVELS = [(85, "A+"), (75, "A"), (65, "B+"), (55, "B"), (45, "C+"), (35, "C")]

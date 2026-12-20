@@ -1,0 +1,302 @@
+[
+  {
+    "level": "easy",
+    "q": "The scientist's findings were so ______ that even her harshest skeptics had to concede she was right.",
+    "options": [
+      "tenuous",
+      "compelling",
+      "trivial",
+      "ambiguous"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Compelling' (ishonarli) mos keladi: faqat juda ishonarli natijalar shubhachilarni ko'ndiradi.",
+      "en": "'Compelling' (convincing) fits: only very convincing findings would make skeptics concede."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "Despite her ______ manner in public, the author was known among close friends for her boisterous sense of humor.",
+    "options": [
+      "reserved",
+      "loud",
+      "careless",
+      "cheerful"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "'Despite' qarama-qarshilikni bildiradi: 'boisterous' ga zid ravishda 'reserved' (xotirjam).",
+      "en": "'Despite' signals contrast with 'boisterous', so the public manner was 'reserved'."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "The collection of rare manuscripts ______ displayed in the library's east wing.",
+    "options": [
+      "are",
+      "were",
+      "is",
+      "have been"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "Ega 'collection' (birlik), 'manuscripts' emas, shuning uchun 'is'.",
+      "en": "The subject is 'collection' (singular), not 'manuscripts', so the verb is 'is'."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "The storm knocked out power across the city ______ crews worked through the night to restore it.",
+    "options": [
+      "city, crews",
+      "city; crews",
+      "city crews",
+      "city: and crews"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Ikki mustaqil gapni nuqtali vergul bilan bog'lash mumkin. Faqat vergul xato (comma splice).",
+      "en": "Two independent clauses can be joined with a semicolon. A comma alone makes a comma splice."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "Solar panels have become much cheaper over the past decade. ______, adoption has risen sharply in many countries.",
+    "options": [
+      "However",
+      "Consequently",
+      "Nevertheless",
+      "Instead"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Foydalanish o'sishi arzonlashuvning natijasi, shuning uchun 'Consequently'.",
+      "en": "The rise in adoption is a result of lower prices, so 'Consequently' is correct."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "The first trial showed a strong effect. ______, the second trial found no effect at all.",
+    "options": [
+      "Similarly",
+      "Therefore",
+      "However",
+      "Moreover"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "Ikkinchi gap birinchisiga zid, shuning uchun 'However'.",
+      "en": "The second sentence contrasts with the first, so 'However' fits."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "By the time the rescuers arrived, the hikers ______ for nearly two days.",
+    "options": [
+      "have waited",
+      "were waiting",
+      "will wait",
+      "had been waiting"
+    ],
+    "answer": 3,
+    "explanation": {
+      "uz": "O'tgan payt (rescuers arrived) gacha davom etgan harakat uchun past perfect continuous.",
+      "en": "An action that continued up to an earlier past moment ('by the time... arrived') takes the past perfect continuous."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Walking along the beach, ______",
+    "options": [
+      "a school of dolphins came into view.",
+      "we saw a school of dolphins.",
+      "dolphins were visible in the water.",
+      "the sight of dolphins surprised everyone."
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Kirish iborasi yurayotgan odamga tegishli bo'lishi kerak, shuning uchun ega 'we'. Qolganlarida ibora noto'g'ri bog'langan.",
+      "en": "The opening phrase must modify the person walking, so the subject must be 'we'. The other choices leave the phrase dangling."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Researchers found that urban gardens lowered neighborhood temperatures by an average of 2°C on summer afternoons, and residents near the gardens reported spending more time outdoors.\n\nWhich conclusion is best supported by the text?",
+    "options": [
+      "Urban gardens may make neighborhoods more comfortable in summer.",
+      "Urban gardens eliminate heat waves.",
+      "Residents who garden are healthier than those who do not.",
+      "Urban gardens cost less than air conditioning."
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "Past harorat va ko'proq vaqt tashqarida o'tkazish yozda qulaylik oshishini qo'llab-quvvatlaydi. Qolganlari matndan tashqariga chiqadi.",
+      "en": "Lower temperatures and more time outdoors support the claim of added summer comfort. The other options go beyond the evidence."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "When ocean temperatures rise, corals expel the algae living in their tissues and turn white. Bleached corals are not dead, but they are more vulnerable to disease and starvation. If temperatures return to normal quickly, corals can recover.\n\nWhat is the main purpose of the text?",
+    "options": [
+      "To argue that coral reefs should be protected by law",
+      "To explain what happens to corals in warm water and whether they can recover",
+      "To compare corals with other ocean animals",
+      "To describe how algae produce food"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Matn oqarish jarayonini, uning oqibatlarini va tiklanish imkonini tushuntiradi.",
+      "en": "The text describes bleaching, its effects, and the possibility of recovery."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "The senator's speech was lauded by critics, who praised its clarity and restraint.\n\nAs used in the text, 'lauded' most nearly means",
+    "options": [
+      "praised",
+      "ignored",
+      "questioned",
+      "delayed"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "Matnda tanqidchilar nutqni 'praised' deyilgan, bu 'lauded' ma'nosini beradi.",
+      "en": "The text says critics 'praised' the speech, which restates 'lauded'."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "A student claims that rapid urbanization can strain a region's water supply.\n\nWhich finding, if true, would most directly support the student's claim?",
+    "options": [
+      "City Y built three new public parks last year.",
+      "City X's population doubled in 20 years while its reservoir capacity stayed the same, leading to water rationing.",
+      "City Z's population fell by 5% over the past decade.",
+      "City W is known for its many museums."
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Aholi ikki baravar o'sib, suv zaxirasi o'zgarmagani va cheklov joriy qilingani suv tanqisligini to'g'ridan-to'g'ri ko'rsatadi.",
+      "en": "Population growth without added supply, resulting in rationing, directly shows strain on water."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Which choice completes the text in the most effective and concise way?\n\n'The committee ______ the budget.'",
+    "options": [
+      "came to a decision about approving",
+      "decided to approve",
+      "reached the decision that it would approve",
+      "made a decision for the approval of"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Decided to approve' xuddi shu ma'noni eng qisqa shaklda beradi.",
+      "en": "'Decided to approve' says the same thing in the fewest words."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "The ______ coats were hanging by the door.",
+    "options": [
+      "childrens'",
+      "children's",
+      "childrens",
+      "childrens's"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Children' allaqachon ko'plik, egalik uchun 's qo'shiladi: children's.",
+      "en": "'Children' is already plural, so the possessive adds 's: children's."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "The company announced that ______ profits had doubled.",
+    "options": [
+      "it's",
+      "its",
+      "its'",
+      "their's"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Its' egalik shakli. 'It's' esa 'it is' yoki 'it has' degani.",
+      "en": "'Its' is the possessive form. 'It's' means 'it is' or 'it has'."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "The coach praised the team for working hard, staying focused, and ______.",
+    "options": [
+      "to show resilience",
+      "showing resilience",
+      "they showed resilience",
+      "resilience was shown"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Ro'yxat bir xil -ing shaklda bo'lishi kerak: working, staying, showing.",
+      "en": "The list needs parallel -ing forms: working, staying, showing."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "Because the bridge had been ______ for structural repairs, drivers were directed to a detour.",
+    "options": [
+      "celebrated",
+      "painted",
+      "closed",
+      "expanded"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "Ko'prik yopilganda haydovchilar aylanma yo'lga yo'naltiriladi.",
+      "en": "Drivers are sent on a detour when a bridge is closed."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "In 2010, a town had 4,000 residents. By 2020, it had 5,000 residents.\n\nWhich statement accurately describes the change?",
+    "options": [
+      "The population increased by 20%.",
+      "The population increased by 25%.",
+      "The population doubled.",
+      "The population increased by 1,000%."
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "O'sish 1000 ta, 1000 / 4000 = 25%.",
+      "en": "The increase is 1,000, and 1,000 / 4,000 = 25%."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "Many people dismiss the lowly earthworm as unremarkable. Yet Darwin spent decades studying it and concluded that these creatures had shaped the soil of entire continents.\n\nWhy does the author mention Darwin?",
+    "options": [
+      "To suggest that Darwin's best-known work was about earthworms",
+      "To show that earthworms deserve more respect than they usually receive",
+      "To explain how soil is formed",
+      "To criticize people who study insects"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Darvinning uzoq tadqiqoti chuvalchanglar 'ahamiyatsiz' degan fikrga qarshi dalil sifatida keltirilgan.",
+      "en": "Darwin's long study and conclusion are used to counter the idea that earthworms are unremarkable."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "Which choice correctly punctuates the sentence?\n\n'The recipe requires only three ingredients ______ flour, butter, and sugar.'",
+    "options": [
+      "ingredients flour,",
+      "ingredients; flour,",
+      "ingredients, and flour,",
+      "ingredients: flour,"
+    ],
+    "answer": 3,
+    "explanation": {
+      "uz": "To'liq gapdan keyin keladigan ro'yxatni ikki nuqta kiritadi.",
+      "en": "A colon introduces a list that follows a complete clause."
+    }
+  }
+]

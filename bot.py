@@ -20,7 +20,13 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 import ai
 import bank
 import db
-from config import AI_ENABLED, BOT_TOKEN, GAME_URL
+from config import (
+    AI_ENABLED,
+    BOT_TOKEN,
+    GAME_URL,
+    NATCERT_OFFICIAL,
+    NATCERT_PCT_LEVELS,
+)
 
 logging.basicConfig(level=logging.INFO)
 dp = Dispatcher(storage=MemoryStorage())
@@ -80,6 +86,7 @@ TXT = {
         "score": "Natija",
         "level": "Daraja",
         "approx": "Eslatma: bu taxminiy baho, rasmiy imtihon natijasi emas.",
+        "natcert_note": "ℹ️ Rasmiy sertifikat balli Rash modeli bilan hisoblanadi (savol qiyinligiga bog'liq), shuning uchun bu daraja faqat taxminiy.\nRasmiy darajalar (ball): {official}",
         "b_review": "🔁 Xatolarni ko'rish ({n})",
         "b_share": "📤 Do'stga ulashish",
         "review_title": "🔁 Xato qilingan savol",
@@ -140,6 +147,7 @@ TXT = {
         "score": "Score",
         "level": "Level",
         "approx": "Note: this is an approximate estimate, not an official exam result.",
+        "natcert_note": "ℹ️ The official certificate score is computed with the Rasch model (it depends on question difficulty), so this level is only an estimate.\nOfficial levels (score): {official}",
         "b_review": "🔁 Review mistakes ({n})",
         "b_share": "📤 Share with a friend",
         "review_title": "🔁 Question you got wrong",
@@ -573,6 +581,11 @@ def estimate_level(
         return f"~{round(pct * 1.2)}/120"
     if exam == "sat":
         return f"~{200 + round(pct * 6)}/800"
+    if exam == "natcert":
+        for min_pct, lv in NATCERT_PCT_LEVELS:
+            if pct >= min_pct:
+                return f"~{lv}"
+        return "<C"
     return f"{pct}%"
 
 
@@ -594,6 +607,8 @@ async def finish_test(cb: CallbackQuery, state: FSMContext, lang: str, data: dic
         f"{t(lang, 'score')}: {correct}/{total}\n"
         f"{t(lang, 'level')}: {level}\n\n{t(lang, 'approx')}"
     )
+    if exam == "natcert":
+        text += "\n\n" + t(lang, "natcert_note").format(official=NATCERT_OFFICIAL)
     if not wrong:
         text += f"\n\n{t(lang, 'perfect')}"
     b = InlineKeyboardBuilder()

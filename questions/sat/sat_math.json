@@ -1,0 +1,302 @@
+[
+  {
+    "level": "easy",
+    "q": "If 3x + 7 = 25, what is the value of x?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "3x = 25 − 7 = 18, demak x = 6.",
+      "en": "3x = 25 − 7 = 18, so x = 6."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "If f(x) = 2x² − 3x + 1, what is f(3)?",
+    "options": [
+      "8",
+      "10",
+      "12",
+      "16"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "f(3) = 2·9 − 9 + 1 = 10.",
+      "en": "f(3) = 2(9) − 9 + 1 = 10."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "A line passes through the points (0, 2) and (4, 10). Which equation represents the line?",
+    "options": [
+      "y = 2x + 2",
+      "y = 4x + 2",
+      "y = 2x + 4",
+      "y = x + 2"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "Qiyalik = (10 − 2)/4 = 2, y bilan kesishish nuqtasi 2, demak y = 2x + 2.",
+      "en": "Slope = (10 − 2)/(4 − 0) = 2 and the y-intercept is 2, so y = 2x + 2."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "If x + y = 10 and x − y = 4, what is the value of xy?",
+    "options": [
+      "12",
+      "21",
+      "24",
+      "30"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Tenglamalarni qo'shsak 2x = 14, x = 7, y = 3. Demak xy = 21.",
+      "en": "Adding the equations: 2x = 14, so x = 7 and y = 3. Then xy = 21."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "A jacket originally costs $80. It is discounted by 25%, and then an additional 10% is taken off the sale price. What is the final price?",
+    "options": [
+      "$52.00",
+      "$54.00",
+      "$56.00",
+      "$60.00"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "80 × 0.75 = 60, keyin 60 × 0.90 = 54.",
+      "en": "80 × 0.75 = 60, then 60 × 0.90 = 54."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "The mean of five numbers is 12. The sum of four of the numbers is 45. What is the fifth number?",
+    "options": [
+      "12",
+      "15",
+      "18",
+      "20"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Beshta sonning yig'indisi 5 × 12 = 60, beshinchi son 60 − 45 = 15.",
+      "en": "The total of all five is 5 × 12 = 60, so the fifth number is 60 − 45 = 15."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "A right triangle has legs of length 9 and 12. What is its perimeter?",
+    "options": [
+      "30",
+      "33",
+      "36",
+      "42"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "Gipotenuza √(81 + 144) = 15, perimetr 9 + 12 + 15 = 36.",
+      "en": "The hypotenuse is √(81 + 144) = 15, so the perimeter is 9 + 12 + 15 = 36."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "The solutions of x² − 7x + 10 = 0 are two numbers. What is the positive difference between them?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "x² − 7x + 10 = (x − 2)(x − 5), ildizlar 2 va 5. Ayirmasi 3.",
+      "en": "x² − 7x + 10 = (x − 2)(x − 5), so the solutions are 2 and 5. The difference is 3."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Which point lies on the circle (x − 3)² + (y + 2)² = 25?",
+    "options": [
+      "(3, 3)",
+      "(0, 0)",
+      "(3, −2)",
+      "(5, 5)"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "(3, 3) uchun: 0² + 5² = 25. Boshqa nuqtalar 25 bermaydi.",
+      "en": "For (3, 3): (0)² + (5)² = 25. The other points do not give 25."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "If 2^(x + 1) = 32, what is the value of x?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "32 = 2⁵, demak x + 1 = 5 va x = 4.",
+      "en": "32 = 2⁵, so x + 1 = 5 and x = 4."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "A line of best fit for a data set is y = 1.5x + 10. According to this model, what is the predicted value of y when x = 8?",
+    "options": [
+      "18",
+      "20",
+      "22",
+      "24"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "y = 1.5·8 + 10 = 12 + 10 = 22.",
+      "en": "y = 1.5(8) + 10 = 12 + 10 = 22."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "A bag contains 5 red, 3 green, and 2 blue marbles. One marble is chosen at random. What is the probability that it is red or blue?",
+    "options": [
+      "1/2",
+      "3/5",
+      "7/10",
+      "4/5"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "Qizil yoki ko'k sharlar 5 + 2 = 7 ta, jami 10 ta. Ehtimol 7/10.",
+      "en": "There are 5 + 2 = 7 red or blue marbles out of 10, so the probability is 7/10."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "What is the smallest integer x that satisfies 3x − 5 > 10?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "3x > 15 dan x > 5, eng kichik butun son 6.",
+      "en": "3x > 15 gives x > 5, so the smallest integer is 6."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "The graph of y = f(x) has its vertex at (1, −4). If g(x) = f(x − 2) + 3, what is the vertex of the graph of g?",
+    "options": [
+      "(3, −1)",
+      "(−1, −1)",
+      "(3, −7)",
+      "(−1, −7)"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "f(x − 2) grafikni 2 birlik o'ngga, + 3 esa 3 birlik yuqoriga suradi: (3, −1).",
+      "en": "f(x − 2) shifts the graph 2 units right and + 3 shifts it 3 units up: (1 + 2, −4 + 3) = (3, −1)."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "A car travels at 60 miles per hour for 2.5 hours and then at 40 miles per hour for 1.5 hours. What is the total distance traveled?",
+    "options": [
+      "190 miles",
+      "200 miles",
+      "210 miles",
+      "220 miles"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "60 × 2.5 = 150 va 40 × 1.5 = 60, jami 210 mil.",
+      "en": "60 × 2.5 = 150 and 40 × 1.5 = 60, so the total is 210 miles."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "A cylinder has a radius of 3 and a height of 5. What is its volume?",
+    "options": [
+      "15π",
+      "30π",
+      "45π",
+      "90π"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "V = πr²h = π·9·5 = 45π.",
+      "en": "V = πr²h = π(9)(5) = 45π."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "A plumber charges a $45 service fee plus $30 per hour of work. If the total charge was $165, how many hours did the plumber work?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "30h + 45 = 165 dan 30h = 120, h = 4.",
+      "en": "30h + 45 = 165 gives 30h = 120, so h = 4."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "A population of 500 bacteria doubles every 3 hours. How many bacteria are there after 9 hours?",
+    "options": [
+      "1,500",
+      "2,000",
+      "4,000",
+      "4,500"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "9 soat 3 marta ikki hissa oshish: 500 × 2³ = 4000.",
+      "en": "9 hours is 3 doubling periods: 500 × 2³ = 4,000."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "Triangle ABC has sides of length 3, 4, and 5. Triangle DEF is similar to ABC and its longest side is 20. What is the length of the shortest side of DEF?",
+    "options": [
+      "10",
+      "12",
+      "15",
+      "16"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "O'xshashlik koeffitsienti 20/5 = 4, eng kichik tomon 3 × 4 = 12.",
+      "en": "The scale factor is 20/5 = 4, so the shortest side is 3 × 4 = 12."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "If x² + y² = 34 and xy = 15, what is the value of (x + y)²?",
+    "options": [
+      "49",
+      "56",
+      "64",
+      "79"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "(x + y)² = x² + y² + 2xy = 34 + 30 = 64.",
+      "en": "(x + y)² = x² + y² + 2xy = 34 + 30 = 64."
+    }
+  }
+]

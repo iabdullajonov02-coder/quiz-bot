@@ -1,0 +1,302 @@
+[
+  {
+    "level": "easy",
+    "q": "The explorer's journey was arduous, requiring months of travel across mountains and deserts.\n\nThe word 'arduous' is closest in meaning to",
+    "options": [
+      "difficult",
+      "brief",
+      "pleasant",
+      "secret"
+    ],
+    "answer": 0,
+    "explanation": {
+      "uz": "Oylar davom etgan tog' va cho'l safari qiyin ekanini bildiradi.",
+      "en": "Months of travel over mountains and deserts suggests a difficult journey."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "If I ______ more time, I would have finished the report.",
+    "options": [
+      "have",
+      "had",
+      "had had",
+      "would have"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "Uchinchi shartli gap (o'tgan zamon): if + past perfect, would have + V3.",
+      "en": "Third conditional (unreal past): if + past perfect, would have + past participle."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "She is very interested ______ studying marine biology.",
+    "options": [
+      "on",
+      "in",
+      "at",
+      "for"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "To'g'ri birikma: 'interested in'.",
+      "en": "The correct collocation is 'interested in'."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "The new policy is designed to mitigate the effects of air pollution.\n\nThe word 'mitigate' is closest in meaning to",
+    "options": [
+      "worsen",
+      "reduce",
+      "ignore",
+      "measure"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Mitigate' — og'irligini kamaytirmoq.",
+      "en": "'Mitigate' means to make something less severe."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "Bees communicate the location of food through a 'waggle dance.' The angle of the dance relative to vertical shows the direction of the food relative to the sun, and the length of the dance shows how far away it is.\n\nAccording to the passage, what does the length of the dance indicate?",
+    "options": [
+      "The direction of the food",
+      "The distance to the food",
+      "The quality of the food",
+      "The number of bees needed"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Matnda raqs davomiyligi oziq-ovqat qanchalik uzoqligini ko'rsatishi aytilgan.",
+      "en": "The passage says the length of the dance shows how far away the food is."
+    }
+  },
+  {
+    "level": "easy",
+    "q": "Although the city library once lent only books, it now also lends tools, musical instruments, and even garden seeds.\n\nWhat can be inferred from the passage?",
+    "options": [
+      "The library no longer lends books.",
+      "The library has expanded the kinds of items it offers.",
+      "Tools are more popular than books.",
+      "The library has become more expensive to use."
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Ilgari faqat kitob, endi asbob ham' — taklif qilinadigan narsalar kengaygan.",
+      "en": "'Once only books, now also tools...' implies the range of items has grown."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Neither the teacher nor the students ______ aware of the schedule change.",
+    "options": [
+      "was",
+      "were",
+      "is",
+      "be"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Neither... nor' da fe'l yaqinroq egaga moslashadi: 'students' (ko'plik).",
+      "en": "With 'neither... nor', the verb agrees with the nearer subject, 'students' (plural)."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Smartphones are now ubiquitous in modern cities.\n\nThe word 'ubiquitous' is closest in meaning to",
+    "options": [
+      "rare",
+      "expensive",
+      "found everywhere",
+      "outdated"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "'Ubiquitous' — hamma joyda uchraydigan.",
+      "en": "'Ubiquitous' means present or found everywhere."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Not only ______ the exam, but she also earned the highest score in the class.",
+    "options": [
+      "she passed",
+      "did she pass",
+      "she did pass",
+      "passed she"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Gap boshidagi 'Not only' dan keyin yordamchi fe'l egadan oldin keladi: did she pass.",
+      "en": "After 'Not only' at the start of a sentence, the auxiliary comes before the subject: did she pass."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Glaciers form where more snow falls than melts over many years. The snow compresses into ice, and the ice slowly flows downhill under its own weight.\n\nAccording to the passage, what causes glacier ice to move?",
+    "options": [
+      "Wind",
+      "Its own weight",
+      "Ocean tides",
+      "Rivers"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Matnda muz o'z og'irligi ostida pastga oqishi aytilgan.",
+      "en": "The passage states the ice flows downhill under its own weight."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "He was reluctant to speak in front of the large audience.\n\nThe word 'reluctant' is closest in meaning to",
+    "options": [
+      "eager",
+      "unwilling",
+      "able",
+      "prepared"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Reluctant' — istamaydigan, ikkilanayotgan.",
+      "en": "'Reluctant' means unwilling or hesitant."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "The number of visitors to the museum ______ increased every year.",
+    "options": [
+      "have",
+      "has",
+      "are",
+      "were"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'The number of' dan keyin birlik fe'l: has increased.",
+      "en": "'The number of' takes a singular verb: has increased."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Unlike mammals, reptiles cannot regulate their own body temperature and rely on external heat. A lizard basking on a rock in the morning is not simply resting; it is warming its body so that it can hunt later in the day.\n\nWhy does the author mention the lizard on the rock?",
+    "options": [
+      "To show that reptiles are lazy",
+      "To illustrate how reptiles obtain heat",
+      "To compare lizards with mammals",
+      "To explain why lizards hunt at night"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Kaltakesak sudralib yuruvchilar tashqi issiqlikdan qanday foydalanishiga misol.",
+      "en": "The lizard is an example of a reptile warming itself with external heat."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "The scientist's ______ led to a major breakthrough in cancer research.",
+    "options": [
+      "discover",
+      "discovery",
+      "discovered",
+      "discoverable"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Egalik 's dan keyin ot kerak: discovery.",
+      "en": "A noun is needed after the possessive 's: discovery."
+    }
+  },
+  {
+    "level": "medium",
+    "q": "Fresh water is scarce in many desert regions.\n\nThe word 'scarce' is closest in meaning to",
+    "options": [
+      "plentiful",
+      "available only in small amounts",
+      "polluted",
+      "salty"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Scarce' — kam, tanqis.",
+      "en": "'Scarce' means rare or in short supply."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "The woman ______ car was stolen called the police.",
+    "options": [
+      "who",
+      "which",
+      "whose",
+      "whom"
+    ],
+    "answer": 2,
+    "explanation": {
+      "uz": "'Whose' egalikni bildiradi: ayolning mashinasi.",
+      "en": "'Whose' shows possession: the woman's car."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "Critics initially dismissed the painter's work as crude, yet within a decade collectors were paying record prices for it.\n\nWhat does the passage imply?",
+    "options": [
+      "The painter's technique improved over time.",
+      "Opinion of the painter's work changed over time.",
+      "Collectors did not care about quality.",
+      "Critics were the first to buy the paintings."
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Avval rad etilgan, keyin rekord narxlar — baho vaqt o'tishi bilan o'zgargan.",
+      "en": "Initial dismissal followed by record prices implies a change in how the work was valued."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "She suggested that he ______ a doctor about the problem.",
+    "options": [
+      "sees",
+      "see",
+      "saw",
+      "will see"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Suggest that' dan keyin fe'lning asosiy shakli ishlatiladi (subjunctive): he see.",
+      "en": "After 'suggest that', English uses the base form (subjunctive): he see."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "The committee's decision was unanimous.\n\nThe word 'unanimous' is closest in meaning to",
+    "options": [
+      "disputed",
+      "agreed on by everyone",
+      "delayed",
+      "secret"
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "'Unanimous' — hamma kelishgan.",
+      "en": "'Unanimous' means everyone agrees."
+    }
+  },
+  {
+    "level": "hard",
+    "q": "The Industrial Revolution did not merely increase production; it transformed where and how people lived. As factories concentrated in cities, rural workers migrated in large numbers, and urban populations swelled beyond the capacity of existing housing and sanitation.\n\nWhat is the main idea of the passage?",
+    "options": [
+      "Factories were built mainly in rural areas.",
+      "Industrialization reshaped living patterns and caused rapid urban growth.",
+      "Housing in cities improved because of factories.",
+      "Production was the only effect of industrialization."
+    ],
+    "answer": 1,
+    "explanation": {
+      "uz": "Matnda sanoatlashuv odamlarning yashash tarzini o'zgartirgani va shaharlar tez o'sganini aytilgan.",
+      "en": "The passage says industrialization changed how and where people lived and caused cities to grow quickly."
+    }
+  }
+]
